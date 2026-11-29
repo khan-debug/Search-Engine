@@ -640,7 +640,8 @@
         }
 
         /**
-         * CATEGORY QUERY MAPPINGS - Clean category modifiers
+         * CATEGORY QUERY MAPPINGS - Advanced Google operators for focused results
+         * Carefully crafted to be precise but not overly restrictive
          */
         function getCategoryQuery(category) {
             const categoryQueries = {
@@ -649,46 +650,67 @@
                 'search-any': '',
 
                 // === DOCUMENTS ===
-                'documents': 'filetype:pdf OR filetype:doc OR filetype:docx OR filetype:xls OR filetype:xlsx OR filetype:ppt OR filetype:pptx OR filetype:txt OR filetype:md OR filetype:rtf',
+                // Broad document search - all common file types, no restrictive operators
+                'documents': 'filetype:pdf OR filetype:doc OR filetype:docx OR filetype:xls OR filetype:xlsx OR filetype:ppt OR filetype:pptx OR filetype:txt OR filetype:md OR filetype:rtf OR filetype:odt OR filetype:ods OR filetype:odp',
+                // Specific file types - just the filetype operator, let Google rank relevance
                 'pdf-documents': 'filetype:pdf',
                 'word-documents': 'filetype:doc OR filetype:docx',
-                'excel-documents': 'filetype:xls OR filetype:xlsx',
+                'excel-documents': 'filetype:xls OR filetype:xlsx OR filetype:csv',
                 'ppt-documents': 'filetype:ppt OR filetype:pptx',
-                'text-documents': 'filetype:txt OR filetype:md OR filetype:rtf',
+                'text-documents': 'filetype:txt OR filetype:md OR filetype:rtf OR filetype:log OR filetype:ini OR filetype:cfg OR filetype:conf OR filetype:yaml OR filetype:yml OR filetype:json OR filetype:xml OR filetype:csv',
 
                 // === SOFTWARE & SYSTEMS ===
-                'software': 'download software',
-                'os': 'operating system ISO download',
-                'programming-languages': 'programming documentation',
+                // Software downloads - focus on download pages, avoid marketing fluff
+                'software': '(intitle:download OR inurl:download OR inurl:get) software',
+                // OS ISOs - target actual download/install pages
+                'os': '(intitle:ISO OR inurl:iso OR intitle:install OR intitle:download) (operating system OR OS OR linux OR windows OR macOS)',
+                // Programming - focus on docs, references, official sources
+                'programming-languages': '(intitle:documentation OR intitle:reference OR intitle:guide OR inurl:docs OR inurl:reference) (programming OR language OR syntax)',
 
                 // === GAMES ===
-                'games': 'game download',
+                // General games - broad but focused on actual game content
+                'games': '(game OR gaming) (download OR play OR review OR guide)',
+                // Platform-specific - site restriction is precise and safe
                 'steam-games': 'site:store.steampowered.com',
                 'gog-games': 'site:gog.com',
                 'epic-games': 'site:epicgames.com',
-                'retro-games': 'retro game emulation',
+                // Retro - emulation and ROM sites, but not too restrictive
+                'retro-games': '(retro OR classic OR emulation OR ROM) (game OR console OR arcade) -site:youtube.com -site:twitch.tv',
                 'itch-games': 'site:itch.io',
 
                 // === ENTERTAINMENT ===
-                'movies': 'movie stream watch',
-                'anime-movies': 'anime watch',
-                'tv-shows': 'TV show series',
-                'music': 'audio track music',
-                'podcasts': 'podcast audio',
+                // Movies - focus on watch/stream info, avoid news/spoilers
+                'movies': '(intitle:watch OR intitle:stream OR intitle:download OR inurl:watch) (movie OR film) -trailer -news -review',
+                // Anime - similar to movies but anime-specific
+                'anime-movies': '(intitle:watch OR intitle:stream OR intitle:episode) (anime OR アニメ) -trailer -news',
+                // TV Shows - focus on episodes/seasons
+                'tv-shows': '(intitle:watch OR intitle:stream OR intitle:episode OR intitle:season) (TV OR series OR show) -trailer -news -recap',
+                // Music - focus on audio/lyrics/streaming
+                'music': '(intitle:lyrics OR intitle:listen OR intitle:stream OR inurl:music OR inurl:audio) (song OR album OR artist OR track) -video -cover -remix',
+                // Podcasts - focus on episodes/platforms
+                'podcasts': '(intitle:episode OR intitle:podcast OR inurl:podcast OR inurl:episode) (podcast OR audio) -video',
 
                 // === IMAGES & MEDIA ===
-                'images': 'image photo',
-                'wallpapers': 'wallpaper HD 4K',
-                'videos': 'video clip',
+                // Images - broad image search
+                'images': '(intitle:image OR intitle:photo OR intitle:wallpaper OR inurl:image OR inurl:photo) -site:pinterest.com',
+                // Wallpapers - resolution-focused
+                'wallpapers': '(intitle:wallpaper OR intitle:background) (4K OR 1080p OR 1440p OR 2160p OR HD) -site:pinterest.com',
+                // Videos - video content focus
+                'videos': '(intitle:video OR intitle:watch OR inurl:video) -site:youtube.com -site:tiktok.com -shorts',
 
                 // === LEARNING & DOCUMENTATION ===
-                'documentation': 'documentation guide manual',
-                'tutorials': 'tutorial guide',
-                'courses': 'course learning',
+                // Documentation - official docs, guides, manuals
+                'documentation': '(intitle:documentation OR intitle:docs OR intitle:manual OR intitle:guide OR intitle:reference OR inurl:docs OR inurl:documentation OR inurl:guide) -site:youtube.com -site:udemy.com -site:coursera.org',
+                // Tutorials - how-to content
+                'tutorials': '(intitle:tutorial OR intitle:how-to OR intitle:guide OR intitle:walkthrough OR inurl:tutorial OR inurl:how-to) -site:youtube.com',
+                // Courses - structured learning
+                'courses': '(intitle:course OR intitle:class OR intitle:training OR intitle:certification OR inurl:course OR inurl:learn) -site:youtube.com',
 
                 // === SHOPPING ===
-                'shopping': 'buy online shop',
-                'deals': 'deal discount sale'
+                // Shopping - product pages, prices, buy
+                'shopping': '(intitle:buy OR intitle:price OR intitle:shop OR inurl:product OR inurl:shop OR inurl:buy) -site:youtube.com -review -comparison',
+                // Deals - discounts, sales
+                'deals': '(intitle:deal OR intitle:discount OR intitle:sale OR intitle:coupon OR intitle:promo OR inurl:deal OR inurl:discount OR inurl:sale) -site:youtube.com'
             };
 
             return categoryQueries[category] || '';
