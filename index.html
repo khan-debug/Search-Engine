@@ -54,6 +54,9 @@
         <div class="quick-searches">
             <h3>⚡ MODULE ACCESS POINTS ⚡</h3>
             <div class="search-cards" id="searchCards"></div>
+            <p class="empty-pinned-hint" id="emptyPinnedHint" style="display: none; text-align: center; color: var(--color-slate); font-size: 0.85rem; margin-top: 16px; font-style: italic;">
+                Pin categories from the dropdown ▼ to show them here
+            </p>
         </div>
 
         <div class="status-bar">
@@ -129,6 +132,9 @@
             customSelectOptions.innerHTML = '';
             allOptions = [];
 
+            // Load pinned categories from localStorage
+            const pinnedCategories = JSON.parse(localStorage.getItem('pinnedCategories') || '[]');
+
             CATEGORY_OPTIONS.forEach(group => {
                 // Create optgroup label
                 const optgroupLabel = document.createElement('div');
@@ -142,7 +148,21 @@
                     optionEl.className = 'custom-select-option';
                     optionEl.dataset.value = opt.value;
                     optionEl.dataset.label = opt.label;
-                    optionEl.textContent = opt.label;
+
+                    // Check if pinned
+                    const isPinned = pinnedCategories.includes(opt.value);
+                    if (isPinned) {
+                        optionEl.classList.add('pinned');
+                    }
+
+                    // Create option content with pin button
+                    optionEl.innerHTML = `
+                        <span class="option-label">${opt.label}</span>
+                        <button class="pin-btn" data-category="${opt.value}" aria-label="${isPinned ? 'Unpin' : 'Pin'} category" title="${isPinned ? 'Unpin from quick access' : 'Pin to quick access'}">
+                            ${isPinned ? '📌' : '📍'}
+                        </button>
+                    `;
+
                     if (opt.value === 'general') {
                         optionEl.classList.add('selected');
                         customSelectValue.textContent = opt.label;
@@ -151,8 +171,19 @@
                     customSelectOptions.appendChild(optionEl);
                     allOptions.push({ element: optionEl, value: opt.value, label: opt.label, isGroup: false });
 
-                    // Click handler for option
-                    optionEl.addEventListener('click', () => selectOption(opt.value, opt.label));
+                    // Click handler for option (but not pin button)
+                    optionEl.addEventListener('click', (e) => {
+                        if (!e.target.closest('.pin-btn')) {
+                            selectOption(opt.value, opt.label);
+                        }
+                    });
+
+                    // Pin button handler
+                    const pinBtn = optionEl.querySelector('.pin-btn');
+                    pinBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        togglePin(opt.value, opt.label, pinBtn);
+                    });
                 });
             });
 
@@ -169,6 +200,9 @@
                 });
                 categorySelect.appendChild(optgroup);
             });
+
+            // Render pinned cards
+            renderPinnedCards(pinnedCategories);
         }
 
         /**
@@ -313,19 +347,68 @@
         });
 
         /**
-         * POPULATE QUICK ACCESS CARDS
+         * TOGGLE PIN STATUS
          */
-        function populateQuickAccessCards() {
-            QUICK_ACCESS_CARDS.forEach(card => {
+        function togglePin(categoryValue, categoryLabel, pinBtn) {
+            let pinnedCategories = JSON.parse(localStorage.getItem('pinnedCategories') || '[]');
+            const isPinned = pinnedCategories.includes(categoryValue);
+
+            if (isPinned) {
+                // Unpin
+                pinnedCategories = pinnedCategories.filter(c => c !== categoryValue);
+                pinBtn.textContent = '📍';
+                pinBtn.setAttribute('aria-label', 'Pin category');
+                pinBtn.setAttribute('title', 'Pin to quick access');
+                pinBtn.closest('.custom-select-option').classList.remove('pinned');
+            } else {
+                // Pin
+                pinnedCategories.push(categoryValue);
+                pinBtn.textContent = '📌';
+                pinBtn.setAttribute('aria-label', 'Unpin category');
+                pinBtn.setAttribute('title', 'Unpin from quick access');
+                pinBtn.closest('.custom-select-option').classList.add('pinned');
+            }
+
+            localStorage.setItem('pinnedCategories', JSON.stringify(pinnedCategories));
+            renderPinnedCards(pinnedCategories);
+        }
+
+        /**
+         * RENDER PINNED CARDS
+         */
+        function renderPinnedCards(pinnedCategories) {
+            searchCards.innerHTML = '';
+            const emptyHint = document.getElementById('emptyPinnedHint');
+
+            if (pinnedCategories.length === 0) {
+                emptyHint.style.display = 'block';
+                return;
+            }
+
+            emptyHint.style.display = 'none';
+
+            pinnedCategories.forEach(catValue => {
+                // Find the category info from QUICK_ACCESS_CARDS
+                const cardInfo = QUICK_ACCESS_CARDS.find(c => c.category === catValue);
+                if (!cardInfo) return;
+
                 const cardEl = document.createElement('div');
                 cardEl.className = 'card';
-                cardEl.dataset.accent = card.accent;
-                cardEl.onclick = () => setCategory(card.category);
+                cardEl.dataset.accent = cardInfo.accent;
+                cardEl.onclick = () => setCategory(cardInfo.category);
                 cardEl.innerHTML = `
-                    <div class="card-icon">${card.icon}</div>
-                    <div class="card-title">${card.title}</div>
+                    <div class="card-icon">${cardInfo.icon}</div>
+                    <div class="card-title">${cardInfo.title}</div>
+                    <button class="unpin-card-btn" data-category="${catValue}" aria-label="Unpin from quick access" title="Remove from quick access">✕</button>
                 `;
                 searchCards.appendChild(cardEl);
+
+                // Unpin button on card
+                const unpinBtn = cardEl.querySelector('.unpin-card-btn');
+                unpinBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    togglePin(catValue, cardInfo.title, null);
+                });
             });
         }
 
@@ -361,7 +444,6 @@
 
         // Initialize dropdown and cards
         populateCustomSelect();
-        populateQuickAccessCards();
 
         /**
          * KEYBOARD EVENT LISTENER - Shortcuts
