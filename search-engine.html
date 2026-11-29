@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RETRO SEARCH ENGINE - 80s VIBES</title>
+    <!-- Warm Retro Neo-Brutalist Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Warm Retro Neo-Brutalist Base Styles */
+        :root {
+            --color-canvas: #FAF3E8;      /* Warm cream / eggshell */
+            --color-surface: #FFFFFF;     /* Crisp white */
+            --color-ink: #141414;         /* Deep pitch black */
+            --color-slate: #7A756D;       /* Warm slate gray */
+
+            --pastel-dusty-rose: #E8C5DB;
+            --pastel-mint: #B3DDD1;
+            --pastel-butter: #F5D27A;
+            --pastel-periwinkle: #B8CEF5;
+
+            --shadow-pink: 3px 3px 0px var(--color-ink);
+            --shadow-card: 4px 4px 0px var(--color-ink);
+        }
+
+        /* DARK THEME VARIABLES */
+        body.dark-mode {
+            --color-canvas: #1A1B26;      /* Deep charcoal background */
+            --color-surface: #24283B;     /* Darker panels */
+            --color-ink: #00FF00;         /* Matrix green text */
+            --color-slate: #7B8AA1;       /* Muted slate for dark */
+        }
+
+        body.dark-mode .container {
+            background: var(--color-canvas) !important;
+            border-color: var(--color-ink) !important;
+        }
+
+        body.dark-mode h1,
+        body.dark-mode h2,
+        body.dark-mode h3 {
+            color: var(--color-ink) !important;
+        }
+
+        body.dark-mode .subtitle {
+            color: var(--color-slate) !important;
+        }
+
+        body.dark-mode .search-input,
+        body.dark-mode select,
+        body.dark-mode .card {
+            background: var(--color-surface) !important;
+            border-color: var(--color-ink) !important;
+        }
+
+        body.dark-mode .card:hover {
+            box-shadow: 0 0 15px var(--color-ink) !important;
+        }
+
+        /* THEME TRANSITION ANIMATION */
+        .theme-transition {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--color-canvas);
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: var(--color-canvas);
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+            border-radius: 24px;
+            border: 2px solid var(--color-ink);
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        /* THEME SWITCHER BUTTONS */
+        .theme-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .theme-btn {
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--color-canvas);
+            border: 1.5px solid var(--color-ink);
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--color-ink);
+        }
+
+        .theme-btn:hover {
+            background: var(--pastel-mint);
+        }
+
+        .theme-btn.active {
+            background: var(--color-ink);
+            color: var(--color-surface);
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--color-ink);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            text-align: center;
+            color: var(--color-slate);
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+        }
+
+        /* Search & Filter Controls */
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            align-items: stretch;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--color-surface);
+            border: 1.5px solid var(--color-ink);
+            color: var(--color-ink);
+            outline: none;
+            min-width: 200px;
+            border-radius: 9999px;
+            box-shadow: var(--shadow-pink);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--color-slate);
+        }
+
+        .search-input:focus {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0px var(--color-ink);
+            border-color: var(--color-ink);
+        }
+
+        select {
+            padding: 16px 28px;
+            font-size: 0.95rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            border: 1.5px solid var(--color-ink);
+            background: var(--color-surface);
+            color: var(--color-ink);
+            cursor: pointer;
+            min-width: 200px;
+            border-radius: 9999px;
+            box-shadow: var(--shadow-pink);
+            outline: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        select:hover {
+            border-color: var(--color-slate);
+        }
+
+        select:focus {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0px var(--color-ink);
+        }
+
+        .search-btn {
+            padding: 16px 36px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: 'Fraunces', serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--color-ink);
+            color: var(--color-surface);
+            border: 1.5px solid var(--color-ink);
+            cursor: pointer;
+            border-radius: 9999px;
+            box-shadow: var(--shadow-pink);
+            transition: all 0.15s ease;
+        }
+
+        .search-btn:hover {
+            background: #2a2a2a;
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--color-ink);
+        }
+
+        .search-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: none;
+        }
+
+        /* Quick Access Cards - Multi-Pane Layout */
+        .quick-searches {
+            margin-top: 40px;
+            padding-top: 35px;
+            border-top: 1.5px solid var(--color-ink);
+            position: relative;
+        }
+
+        .quick-searches::before {
+            content: '⬡ QUICK ACCESS • CATEGORIES ⬡';
+            display: block;
+            text-align: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 800;
+            color: var(--color-ink);
+            margin-bottom: 25px;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .quick-searches h3 {
+            color: var(--color-ink);
+            margin-bottom: 8px;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .search-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--color-surface);
+            padding: 24px 18px;
+            cursor: pointer;
+            border: 1.5px solid var(--color-ink);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1.5px solid var(--color-ink);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--color-ink);
+        }
+
+        .card:active {
+            transform: translate(3px, 3px);
+            box-shadow: none;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            filter: drop-shadow(0 0 0 transparent);
+        }
+
+        .card-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            color: var(--color-ink);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        /* Pastel accent badges on cards */
+        .card[data-accent="rose"] .card-icon { color: #E8C5DB; }
+        .card[data-accent="mint"] .card-icon { color: #B3DDD1; }
+        .card[data-accent="butter"] .card-icon { color: #F5D27A; }
+        .card[data-accent="periwinkle"] .card-icon { color: #B8CEF5; }
+
+        /* Floating status tags on cards */
+        .status-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-ink);
+            border: 1px solid var(--color-ink);
+            box-shadow: 2px 2px 0px var(--color-ink);
+        }
+
+        .status-badge[data-type="new"] { background: var(--pastel-mint); }
+        .status-badge[data-type="popular"] { background: var(--pastel-dusty-rose); }
+        .status-badge[data-type="recommended"] { background: var(--pastel-butter); }
+
+        /* Removed scanline for cleaner retro aesthetic */
+
+        .status-bar {
+            margin-top: 20px;
+            padding: 10px;
+            background: #000;
+            border: 2px solid #ff00ff;
+            text-align: center;
+            font-family: 'VT323', monospace;
+            color: #ff00ff;
+            font-size: 1rem;
+        }
+
+        /* OPTGROUP STYLING */
+        optgroup {
+            font-weight: 600;
+            color: var(--color-slate);
+            background-color: var(--color-canvas);
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+                border-width: 2px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            select, .search-btn {
+                width: 100%;
+            }
+
+            .card-icon {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="container">
+        <h1>🕹️ SEARCH TERMINAL 🕹️</h1>
+
+        <!-- Theme Switcher Buttons -->
+        <div class="theme-switcher" style="margin-bottom: 20px;">
+            <button class="theme-btn active" onclick="switchTheme('light')" id="lightThemeBtn">☀️ Light (Default)</button>
+            <button class="theme-btn" onclick="switchTheme('dark')" id="darkThemeBtn">🌙 Dark Mode</button>
+            <button class="theme-btn" onclick="switchTheme('system')" id="systemThemeBtn">💻 System</button>
+        </div>
+
+        <p class="subtitle">* ACCESSING DATABASE... * NO AI SLOP - PURE DATA *</p>
+
+        <form id="searchForm">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="[ ENTER QUERY HERE - e.g., resume, game, python, movie ]" autocomplete="off">
+                <select id="categorySelect">
+                    <!-- GENERAL SEARCHES -->
+                    <optgroup label="=== UNIVERSAL SEARCH ===">
+                        <option value="general" selected>📡 GENERAL SEARCH</option>
+                        <option value="search-any">🔍 SEARCH ANYTHING</option>
+                    </optgroup>
+
+                    <!-- DOCUMENTS - File type specific -->
+                    <optgroup label="=== DOCUMENTS ===">
+                        <option value="documents">📁 ALL DOCUMENTS (PDF, Word, Excel, Text)</option>
+                        <option value="pdf-documents">📄 PDF ONLY</option>
+                        <option value="word-documents">📝 WORD (.doc, .docx)</option>
+                        <option value="excel-documents">📊 EXCEL (.xls, .xlsx)</option>
+                        <option value="ppt-documents">📈 POWERPOINT (.ppt, .pptx)</option>
+                        <option value="text-documents">📄 TEXT (.txt, .md, .rtf)</option>
+                    </optgroup>
+
+                    <!-- SOFTWARE & SYSTEMS -->
+                    <optgroup label="=== SOFTWARE & SYSTEMS ===">
+                        <option value="software">💻 SOFTWARE DOWNLOAD</option>
+                        <option value="os">🖥️ OPERATING SYSTEMS</option>
+                        <option value="programming-languages">📚 PROGRAMMING LANGUAGES</option>
+                    </optgroup>
+
+                    <!-- GAMES - Platform specific -->
+                    <optgroup label="=== GAMES ===">
+                        <option value="games">🎮 ALL GAMES</option>
+                        <option value="steam-games">🎯 STEAM</option>
+                        <option value="gog-games">💿 GOG (DRM-Free)</option>
+                        <option value="epic-games">🚀 EPIC GAMES</option>
+                        <option value="retro-games">🕹️ RETRO / EMULATION</option>
+                        <option value="itch-games">🎨 ITCH.IO (Indie)</option>
+                    </optgroup>
+
+                    <!-- ENTERTAINMENT -->
+                    <optgroup label="=== ENTERTAINMENT ===">
+                        <option value="movies">🎬 MOVIES</option>
+                        <option value="anime-movies">⛩️ ANIME</option>
+                        <option value="tv-shows">📺 TV SHOWS</option>
+                        <option value="music">🎵 MUSIC</option>
+                        <option value="podcasts">🎙️ PODCASTS</option>
+                    </optgroup>
+
+                    <!-- IMAGES & MEDIA -->
+                    <optgroup label="=== IMAGES & MEDIA ===">
+                        <option value="images">🖼️ IMAGES</option>
+                        <option value="wallpapers">📱 WALLPAPERS</option>
+                        <option value="videos">🎥 VIDEOS</option>
+                    </optgroup>
+
+                    <!-- LEARNING & DOCS -->
+                    <optgroup label="=== LEARNING ===">
+                        <option value="documentation">📋 DOCUMENTATION</option>
+                        <option value="tutorials">🎓 TUTORIALS</option>
+                        <option value="courses">🏫 COURSES</option>
+                    </optgroup>
+
+                    <!-- SHOPS -->
+                    <optgroup label="=== SHOPPING ===">
+                        <option value="shopping">🛒 SHOPPING</option>
+                        <option value="deals">💰 DEALS</option>
+                    </optgroup>
+                </select>
+            </div>
+            <button type="submit" class="search-btn">EXECUTE SEARCH</button>
+        </form>
+
+        <div class="quick-searches">
+            <h3>⚡ MODULE ACCESS POINTS ⚡</h3>
+            <div class="search-cards">
+                <!-- DOCUMENTS CARDS -->
+                <div class="card" data-accent="butter" onclick="setCategory('documents')">
+                    <div class="card-icon">📁</div>
+                    <div class="card-title">ALL DOCUMENTS</div>
+                </div>
+                <div class="card" data-accent="butter" onclick="setCategory('pdf-documents')">
+                    <div class="card-icon">📄</div>
+                    <div class="card-title">PDF</div>
+                </div>
+                <div class="card" data-accent="butter" onclick="setCategory('word-documents')">
+                    <div class="card-icon">📝</div>
+                    <div class="card-title">WORD</div>
+                </div>
+                <div class="card" data-accent="butter" onclick="setCategory('excel-documents')">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">EXCEL</div>
+                </div>
+                <div class="card" data-accent="butter" onclick="setCategory('ppt-documents')">
+                    <div class="card-icon">📈</div>
+                    <div class="card-title">POWERPOINT</div>
+                </div>
+
+                <!-- SOFTWARE & SYSTEMS CARDS -->
+                <div class="card" data-accent="periwinkle" onclick="setCategory('software')">
+                    <div class="card-icon">💻</div>
+                    <div class="card-title">SOFTWARE</div>
+                </div>
+                <div class="card" data-accent="periwinkle" onclick="setCategory('os')">
+                    <div class="card-icon">🖥️</div>
+                    <div class="card-title">OPERATING SYSTEMS</div>
+                </div>
+                <div class="card" data-accent="periwinkle" onclick="setCategory('programming-languages')">
+                    <div class="card-icon">📚</div>
+                    <div class="card-title">PROGRAMMING</div>
+                </div>
+
+                <!-- GAMES CARDS -->
+                <div class="card" data-accent="mint" onclick="setCategory('games')">
+                    <div class="card-icon">🎮</div>
+                    <div class="card-title">ALL GAMES</div>
+                </div>
+                <div class="card" data-accent="mint" onclick="setCategory('steam-games')">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-title">STEAM</div>
+                </div>
+                <div class="card" data-accent="mint" onclick="setCategory('gog-games')">
+                    <div class="card-icon">💿</div>
+                    <div class="card-title">GOG</div>
+                </div>
+                <div class="card" data-accent="mint" onclick="setCategory('epic-games')">
+                    <div class="card-icon">🚀</div>
+                    <div class="card-title">EPIC</div>
+                </div>
+                <div class="card" data-accent="mint" onclick="setCategory('retro-games')">
+                    <div class="card-icon">🕹️</div>
+                    <div class="card-title">RETRO</div>
+                </div>
+                <div class="card" data-accent="mint" onclick="setCategory('itch-games')">
+                    <div class="card-icon">🎨</div>
+                    <div class="card-title">ITCH.IO</div>
+                </div>
+
+                <!-- ENTERTAINMENT CARDS -->
+                <div class="card" data-accent="rose" onclick="setCategory('movies')">
+                    <div class="card-icon">🎬</div>
+                    <div class="card-title">MOVIES</div>
+                </div>
+                <div class="card" data-accent="rose" onclick="setCategory('anime-movies')">
+                    <div class="card-icon">⛩️</div>
+                    <div class="card-title">ANIME</div>
+                </div>
+                <div class="card" data-accent="rose" onclick="setCategory('tv-shows')">
+                    <div class="card-icon">📺</div>
+                    <div class="card-title">TV SHOWS</div>
+                </div>
+                <div class="card" data-accent="rose" onclick="setCategory('music')">
+                    <div class="card-icon">🎵</div>
+                    <div class="card-title">MUSIC</div>
+                </div>
+                <div class="card" data-accent="rose" onclick="setCategory('podcasts')">
+                    <div class="card-icon">🎙️</div>
+                    <div class="card-title">PODCASTS</div>
+                </div>
+
+                <!-- IMAGES & MEDIA CARDS -->
+                <div class="card" data-accent="periwinkle" onclick="setCategory('images')">
+                    <div class="card-icon">🖼️</div>
+                    <div class="card-title">IMAGES</div>
+                </div>
+                <div class="card" data-accent="periwinkle" onclick="setCategory('wallpapers')">
+                    <div class="card-icon">📱</div>
+                    <div class="card-title">WALLPAPERS</div>
+                </div>
+                <div class="card" data-accent="periwinkle" onclick="setCategory('videos')">
+                    <div class="card-icon">🎥</div>
+                    <div class="card-title">VIDEOS</div>
+                </div>
+
+                <!-- LEARNING CARDS -->
+                <div class="card" data-accent="butter" onclick="setCategory('documentation')">
+                    <div class="card-icon">📋</div>
+                    <div class="card-title">DOCUMENTATION</div>
+                </div>
+                <div class="card" data-accent="butter" onclick="setCategory('tutorials')">
+                    <div class="card-icon">🎓</div>
+                    <div class="card-title">TUTORIALS</div>
+                </div>
+                <div class="card" data-accent="butter" onclick="setCategory('courses')">
+                    <div class="card-icon">🏫</div>
+                    <div class="card-title">COURSES</div>
+                </div>
+
+                <!-- SHOPPING CARDS -->
+                <div class="card" data-accent="mint" onclick="setCategory('shopping')">
+                    <div class="card-icon">🛒</div>
+                    <div class="card-title">SHOPPING</div>
+                </div>
+                <div class="card" data-accent="mint" onclick="setCategory('deals')">
+                    <div class="card-icon">💰</div>
+                    <div class="card-title">DEALS</div>
+                </div>
+
+                <!-- UTILITY CARDS -->
+                <div class="card" data-accent="mint" onclick="setCategory('general')">
+                    <div class="card-icon">📡</div>
+                    <div class="card-title">GENERAL</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            [ SYSTEM STATUS: ONLINE ] [ CONNECTION: SECURE ] [ VERSION: 2.0 EXTENDED ]
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // SEARCH TERMINAL v2.0 - EXTENDED MODE
+        // Comprehensive Category System
+        // ============================================
+
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+        const categorySelect = document.getElementById('categorySelect');
+
+        /**
+         * SEARCH URL - Build optimized Google query based on category
+         */
+        function setSearchUrl(query, category) {
+            if (!query.trim()) return;
+
+            const baseUrl = 'https://www.google.com/search?udm=14&q=';
+            const searchQuery = query.trim();
+            const extraTerms = getCategoryQuery(category);
+
+            // Build comprehensive query
+            const fullQuery = extraTerms ? `${searchQuery} ${extraTerms}` : searchQuery;
+
+            // Encode and open in new tab
+            window.open(baseUrl + encodeURIComponent(fullQuery), '_blank');
+
+            // Add to history
+            addToSearchHistory(query, category);
+        }
+
+        /**
+         * CATEGORY QUERY MAPPINGS - Clean category modifiers
+         */
+        function getCategoryQuery(category) {
+            const categoryQueries = {
+                // === UNIVERSAL SEARCHES ===
+                'general': '',
+                'search-any': '',
+
+                // === DOCUMENTS ===
+                'documents': 'filetype:pdf OR filetype:doc OR filetype:docx OR filetype:xls OR filetype:xlsx OR filetype:ppt OR filetype:pptx OR filetype:txt OR filetype:md OR filetype:rtf',
+                'pdf-documents': 'filetype:pdf',
+                'word-documents': 'filetype:doc OR filetype:docx',
+                'excel-documents': 'filetype:xls OR filetype:xlsx',
+                'ppt-documents': 'filetype:ppt OR filetype:pptx',
+                'text-documents': 'filetype:txt OR filetype:md OR filetype:rtf',
+
+                // === SOFTWARE & SYSTEMS ===
+                'software': 'download software',
+                'os': 'operating system ISO download',
+                'programming-languages': 'programming documentation',
+
+                // === GAMES ===
+                'games': 'game download',
+                'steam-games': 'site:store.steampowered.com',
+                'gog-games': 'site:gog.com',
+                'epic-games': 'site:epicgames.com',
+                'retro-games': 'retro game emulation',
+                'itch-games': 'site:itch.io',
+
+                // === ENTERTAINMENT ===
+                'movies': 'movie stream watch',
+                'anime-movies': 'anime watch',
+                'tv-shows': 'TV show series',
+                'music': 'audio track music',
+                'podcasts': 'podcast audio',
+
+                // === IMAGES & MEDIA ===
+                'images': 'image photo',
+                'wallpapers': 'wallpaper HD 4K',
+                'videos': 'video clip',
+
+                // === LEARNING & DOCUMENTATION ===
+                'documentation': 'documentation guide manual',
+                'tutorials': 'tutorial guide',
+                'courses': 'course learning',
+
+                // === SHOPPING ===
+                'shopping': 'buy online shop',
+                'deals': 'deal discount sale'
+            };
+
+            return categoryQueries[category] || '';
+        }
+
+        /**
+         * FORM SUBMIT HANDLER
+         */
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const selectedCategory = categorySelect.value;
+            setSearchUrl(searchInput.value, selectedCategory);
+        });
+
+        /**
+         * SET CATEGORY - Update placeholder and focus
+         */
+        function setCategory(category) {
+            categorySelect.value = category;
+
+            // Dynamic placeholder based on category type
+            const placeholders = {
+                // Documents
+                'documents': 'Search any document (resume, report, budget, slides)...',
+                'pdf-documents': 'Search PDF files (CV, resume, manual, ebook)...',
+                'word-documents': 'Search Word files (resume, letter, report)...',
+                'excel-documents': 'Search Excel files (budget, spreadsheet, data)...',
+                'ppt-documents': 'Search PowerPoint files (slides, presentation, pitch)...',
+                'text-documents': 'Search text files (notes, readme, config, log)...',
+
+                // Software & Systems
+                'software': 'Enter SOFTWARE name (Adobe, Microsoft, Zoom, VLC)...',
+                'os': 'Enter OPERATING SYSTEM (Windows 11, Ubuntu, macOS, Arch)...',
+                'programming-languages': 'Enter LANGUAGE or TOPIC (Python, Java, Rust, React)...',
+
+                // Games
+                'games': 'Enter GAME name (Cyberpunk, Elden Ring, Stardew Valley)...',
+                'steam-games': 'Enter STEAM game name...',
+                'gog-games': 'Enter GOG game name...',
+                'epic-games': 'Enter EPIC game name...',
+                'retro-games': 'Enter RETRO game (SNES, NES, DOS, PS1)...',
+                'itch-games': 'Enter INDIE game name...',
+
+                // Entertainment
+                'movies': 'Enter MOVIE name (Inception, Matrix, Dune)...',
+                'anime-movies': 'Enter ANIME name (Attack on Titan, Spirited Away)...',
+                'tv-shows': 'Enter TV SHOW (Breaking Bad, Dark, The Office)...',
+                'music': 'Enter SONG, ALBUM or ARTIST...',
+                'podcasts': 'Enter PODCAST name...',
+
+                // Images & Media
+                'images': 'Enter IMAGE subject (nature, city, abstract, portrait)...',
+                'wallpapers': 'Enter WALLPAPER type (4K, gaming, minimal, anime)...',
+                'videos': 'Enter VIDEO topic...',
+
+                // Learning
+                'documentation': 'Search DOCUMENTATION (API, library, framework)...',
+                'tutorials': 'Search TUTORIAL (how-to, guide, step-by-step)...',
+                'courses': 'Search COURSE (topic, platform, certification)...',
+
+                // Shopping
+                'shopping': 'Enter PRODUCT to buy...',
+                'deals': 'Search DEALS and discounts...',
+
+                // General
+                'general': 'Enter ANY search term...',
+                'search-any': 'Enter ANY search term...'
+            };
+
+            const customPlaceholder = placeholders[category];
+            if (customPlaceholder) {
+                searchInput.placeholder = `[ ${customPlaceholder} ]`;
+            } else {
+                searchInput.placeholder = '[ ENTER SEARCH TERM... ]';
+            }
+
+            // Focus input after category selection
+            setTimeout(() => searchInput.focus(), 100);
+        }
+
+        /**
+         * CARD CLICK HANDLER - Set category on card click
+         */
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                const category = e.currentTarget.getAttribute('onclick').match(/'([^']+)'/)[1];
+                setCategory(category);
+            });
+
+            // Add hover effect for cards
+            card.style.cursor = 'pointer';
+        });
+
+        /**
+         * KEYBOARD EVENT LISTENER - Shortcuts
+         */
+        document.addEventListener('keydown', function(e) {
+            // Show shortcuts on ? or Ctrl+H
+            if (e.key === '?' || (e.ctrlKey && e.key.toLowerCase() === 'h')) {
+                e.preventDefault();
+                showKeyboardShortcutsModal();
+                return;
+            }
+
+            // Close modal on ESC
+            if (e.key === 'Escape') {
+                closeKeyboardShortcutsModal();
+                return;
+            }
+        });
+
+        /**
+         * SMART PLACEHOLDER SUGGESTIONS - Based on input length
+         */
+        searchInput.addEventListener('input', function() {
+            const value = this.value.toLowerCase().trim();
+
+            // Auto-suggest category based on keywords
+            if (value.length > 3) {
+                let suggestedCategory = 'general';
+
+                if (value.includes('game') || value.includes('steam') || value.includes('play')) {
+                    suggestedCategory = 'games';
+                } else if (value.includes('windows') || value.includes('linux') || value.includes('mac')) {
+                    suggestedCategory = 'os';
+                } else if (value.includes('adobe') || value.includes('microsoft') || value.includes('software')) {
+                    suggestedCategory = 'software';
+                } else if (value.includes('algorithm') || value.includes('data structure')) {
+                    suggestedCategory = 'documentation';
+                } else if (value.includes('movie') || value.includes('film')) {
+                    suggestedCategory = 'movies';
+                } else if (value.includes('python') || value.includes('java') || value.includes('code')) {
+                    suggestedCategory = 'programming-languages';
+                }
+
+                categorySelect.value = suggestedCategory;
+            }
+        });
+
+        /**
+         * KEYBOARD NAVIGATION - Hotkey support
+         */
+        document.addEventListener('keydown', function(e) {
+            // F1 - Help
+            if (e.key === 'F1') {
+                e.preventDefault();
+                showHelpDialog();
+            }
+
+            // Ctrl+G - Go to Games
+            if (e.ctrlKey && e.key.toLowerCase() === 'g') {
+                e.preventDefault();
+                setCategory('games');
+                searchInput.placeholder = '[ ENTER GAME NAME... ]';
+            }
+
+            // Ctrl+M - Go to Movies
+            if (e.ctrlKey && e.key.toLowerCase() === 'm') {
+                e.preventDefault();
+                setCategory('movies');
+                searchInput.placeholder = '[ ENTER MOVIE NAME... ]';
+            }
+
+            // Ctrl+S - Quick Search (submit without changing category)
+            if (e.ctrlKey && e.key.toLowerCase() === 's') {
+                e.preventDefault();
+                setSearchUrl(searchInput.value, categorySelect.value);
+            }
+        });
+
+        /**
+         * HELP DIALOG - Retro-style help window
+         */
+        function showHelpDialog() {
+            const dialog = document.createElement('div');
+            dialog.id = 'helpDialog';
+            dialog.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: #1a1a1a;
+                border: 4px solid #00ff00;
+                padding: 20px;
+                max-width: 600px;
+                z-index: 9999;
+                font-family: 'VT323', monospace;
+            `;
+
+            dialog.innerHTML = `
+                <h2 style="color: #00ff00; text-align: center; margin-bottom: 15px;">
+                    ⌂ HELP MENU - RETRO SEARCH TERMINAL ⌂
+                </h2>
+                <div style="color: #ff00ff; font-size: 1.1rem; line-height: 1.8;">
+                    <strong>KEYBOARD SHORTCUTS:</strong><br>
+                    F1 - This help dialog<br>
+                    Ctrl+G - Quick go to Games<br>
+                    Ctrl+M - Quick go to Movies<br>
+                    Ctrl+S - Submit search immediately<br>
+                    ESC - Close dialog<br><br>
+
+                    <strong>CATEGORIES:</strong><br>
+                    📡 GENERAL - Universal search<br>
+                    💻 SOFTWARE/OS - Programs & operating systems<br>
+                    🎮 GAMES - All game platforms<br>
+                    🎬 MOVIES/TV - Films and series<br>
+                    🖼️ IMAGES/WALLPAPERS - Visual content<br>
+                    📋 DOCUMENTATION - Technical docs & manuals<br>
+                    🎵 MUSIC - Audio files & streaming<br><br>
+
+                    <strong>NOTES:</strong><br>
+                    • Use specific search terms for best results<br>
+                    • All searches redirect to Google Specialized Results
+                </div>
+            `;
+
+            document.body.appendChild(dialog);
+
+            // Click outside to close
+            dialog.addEventListener('click', (e) => {
+                if (e.target === dialog) {
+                    dialog.remove();
+                }
+            });
+
+            // ESC key to close
+            const escHandler = function(e) {
+                if (e.key === 'Escape') {
+                    dialog.remove();
+                    document.removeEventListener('keydown', escHandler);
+                }
+            };
+            document.addEventListener('keydown', escHandler);
+        }
+
+        /**
+         * AUTOMATIC CATEGORY SUGGESTION ON LOAD
+         */
+        window.onload = function() {
+            console.log('[SEARCH TERMINAL] v2.0 Loaded - Extended Mode');
+
+            // Initialize first card selection hint
+            setTimeout(() => {
+                if (!searchInput.value) {
+                    searchInput.placeholder = '[ TYPE WHAT YOU WANT TO FIND... ]';
+                }
+            }, 500);
+        };
+
+        /**
+         * THEME SWITCHING - Light/Dark/System
+         */
+        function switchTheme(theme) {
+            const body = document.body;
+            const lightBtn = document.getElementById('lightThemeBtn');
+            const darkBtn = document.getElementById('darkThemeBtn');
+            const systemBtn = document.getElementById('systemThemeBtn');
+
+            // Remove all theme classes first
+            body.classList.remove('dark-mode', 'light-mode');
+
+            // Update button states
+            [lightBtn, darkBtn, systemBtn].forEach(btn => btn.classList.remove('active'));
+
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                darkBtn.classList.add('active');
+                localStorage.setItem('searchTheme', 'dark');
+            } else if (theme === 'light') {
+                body.classList.remove('dark-mode');
+                lightBtn.classList.add('active');
+                localStorage.setItem('searchTheme', 'light');
+            } else if (theme === 'system') {
+                // System preference
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    body.classList.add('dark-mode');
+                    darkBtn.classList.add('active');
+                } else {
+                    body.classList.remove('dark-mode');
+                    lightBtn.classList.add('active');
+                }
+                localStorage.setItem('searchTheme', 'system');
+            }
+
+            console.log(`[THEME SWITCHED] ${theme}`);
+        }
+
+        /**
+         * KEYBOARD SHORTCUTS MODAL
+         */
+        function showKeyboardShortcutsModal() {
+            const modal = document.createElement('div');
+            modal.id = 'keyboardShortcutsModal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.7);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 4000;
+            `;
+
+            modal.innerHTML = `
+                <div style="
+                    background: var(--color-surface);
+                    border: 1.5px solid var(--color-ink);
+                    border-radius: 16px;
+                    box-shadow: 8px 8px 0px var(--color-ink), 0 20px 60px rgba(0,0,0,0.4);
+                    padding: 32px;
+                    max-width: 500px;
+                    width: 90%;
+                ">
+                    <h3 style="
+                        font-family: 'Fraunces', serif;
+                        font-weight: 800;
+                        color: var(--color-ink);
+                        text-align: center;
+                        margin-bottom: 20px;
+                        font-size: 1.2rem;
+                    ">⌨️ KEYBOARD SHORTCUTS</h3>
+
+                    <div style="display: grid; gap: 10px;">
+                        <div style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 12px;
+                            background: var(--color-canvas);
+                            border: 1.5px solid var(--color-ink);
+                            border-radius: 12px;
+                        ">
+                            <span style="font-weight: 600;">F1</span>
+                            <span style="color: #7A756D; font-size: 0.9rem;">Help Dialog</span>
+                        </div>
+
+                        <div style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 12px;
+                            background: var(--color-canvas);
+                            border: 1.5px solid var(--color-ink);
+                            border-radius: 12px;
+                        ">
+                            <span style="font-weight: 600;">F5</span>
+                            <span style="color: #7A756D; font-size: 0.9rem;">Refresh Search</span>
+                        </div>
+
+                        <div style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 12px;
+                            background: var(--color-canvas);
+                            border: 1.5px solid var(--color-ink);
+                            border-radius: 12px;
+                        ">
+                            <span style="font-weight: 600;">Ctrl+G</span>
+                            <span style="color: #7A756D; font-size: 0.9rem;">Jump to Games</span>
+                        </div>
+
+                        <div style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 12px;
+                            background: var(--color-canvas);
+                            border: 1.5px solid var(--color-ink);
+                            border-radius: 12px;
+                        ">
+                            <span style="font-weight: 600;">Ctrl+M</span>
+                            <span style="color: #7A756D; font-size: 0.9rem;">Jump to Movies</span>
+                        </div>
+
+                        <div style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 12px;
+                            background: var(--color-canvas);
+                            border: 1.5px solid var(--color-ink);
+                            border-radius: 12px;
+                        ">
+                            <span style="font-weight: 600;">Ctrl+S</span>
+                            <span style="color: #7A756D; font-size: 0.9rem;">Submit Search</span>
+                        </div>
+
+                        <div style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 12px;
+                            background: var(--color-canvas);
+                            border: 1.5px solid var(--color-ink);
+                            border-radius: 12px;
+                        ">
+                            <span style="font-weight: 600;">?</span>
+                            <span style="color: #7A756D; font-size: 0.9rem;">Show Shortcuts (This)</span>
+                        </div>
+                    </div>
+
+                    <button onclick="closeKeyboardShortcutsModal()" style="
+                        width: 100%;
+                        padding: 12px 24px;
+                        margin-top: 20px;
+                        font-size: 0.9rem;
+                        font-weight: 600;
+                        font-family: 'Plus Jakarta Sans', sans-serif;
+                        color: var(--color-ink);
+                        background: var(--color-canvas);
+                        border: 1.5px solid var(--color-ink);
+                        border-radius: 9999px;
+                        cursor: pointer;
+                    ">Close (ESC)</button>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+        }
+
+        function closeKeyboardShortcutsModal() {
+            const modal = document.getElementById('keyboardShortcutsModal');
+            if (modal) modal.remove();
+        }
+
+        /**
+         * SEARCH HISTORY PANEL
+         */
+        let searchHistory = [];
+
+        function addToSearchHistory(query, category) {
+            const entry = { query, category, timestamp: Date.now() };
+            searchHistory.unshift(entry);
+            if (searchHistory.length > 10) searchHistory.pop(); // Keep last 10
+
+            localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
+            showRecentSearches();
+        }
+
+        function showRecentSearches() {
+            const recentContainer = document.getElementById('recentSearches');
+            if (!recentContainer && searchHistory.length === 0) return;
+
+            const html = `
+                <div style="margin-top: 15px;">
+                    <h4 style="color: var(--color-ink); margin-bottom: 8px; font-size: 0.9rem;">⬡ RECENT SEARCHES</h4>
+                    ${searchHistory.slice(0, 3).map(item => `
+                        <div onclick="quickSearch('${item.query}', '${item.category}')" style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 8px 12px;
+                            background: var(--pastel-mint);
+                            border: 1.5px solid var(--color-ink);
+                            border-radius: 9999px;
+                            margin-bottom: 6px;
+                            cursor: pointer;
+                            transition: all 0.2s ease;
+                        " onmouseover="this.style.transform='translate(1px,1px)'; this.style.boxShadow='1px 1px 0px var(--color-ink)'" onmouseout="this.style.transform='none'; this.style.boxShadow='var(--shadow-pink)'">
+                            <span style="font-size: 0.85rem; color: var(--color-ink);">🔍 ${item.query}</span>
+                            <span style="font-size: 0.75rem; background: var(--color-surface); padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--color-ink);">📂 ${item.category}</span>
+                        </div>
+                    `).join('')}
+                    <button onclick="clearSearchHistory()" style="
+                        width: 100%;
+                        padding: 6px 12px;
+                        font-size: 0.75rem;
+                        color: var(--color-ink);
+                        background: var(--pastel-dusty-rose);
+                        border: 1.5px solid var(--color-ink);
+                        border-radius: 9999px;
+                        cursor: pointer;
+                    ">🗑️ Clear History</button>
+                </div>
+            `;
+
+            if (recentContainer) {
+                recentContainer.innerHTML = html;
+            } else {
+                const searchBox = document.querySelector('.search-box');
+                const historyDiv = document.createElement('div');
+                historyDiv.id = 'recentSearches';
+                historyDiv.style.marginTop = '15px';
+
+                // Pre-fill with localStorage history
+                const savedHistory = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+                if (savedHistory.length > 0) {
+                    searchBox.parentNode.insertAdjacentHTML('afterend', html);
+                }
+            }
+        }
+
+        function quickSearch(query, category) {
+            searchInput.value = query;
+            categorySelect.value = category;
+            searchForm.submit();
+        }
+
+        function clearSearchHistory() {
+            searchHistory = [];
+            localStorage.removeItem('searchHistory');
+            const container = document.getElementById('recentSearches');
+            if (container) container.remove();
+        }
+
+        /**
+         * LOAD SAVED PREFERENCES ON INIT
+         */
+        const savedTheme = localStorage.getItem('searchTheme') || 'light';
+        if (savedTheme === 'system') {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            switchTheme(prefersDark ? 'dark' : 'light');
+        } else {
+            switchTheme(savedTheme);
+        }
+
+        // Load search history on load
+        const savedHistory = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+        if (savedHistory.length > 0) {
+            searchHistory = savedHistory;
+            showRecentSearches();
+        }
+    </script>
+</body>
+</html>
