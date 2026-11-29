@@ -31,11 +31,39 @@ export const CATEGORY_QUERIES = {
     // Programming - focus on docs, references, official sources
     'programming-languages': '(intitle:documentation OR intitle:reference OR intitle:guide OR inurl:docs OR inurl:reference) (programming OR language OR syntax)',
 
+    // === STREAMING AGGREGATORS (from FMHY) ===
+    'streaming-sites': '(site:themoviedb.org OR site:justwatch.com OR site:reelgood.com OR site:letterboxd.com OR site:watchworthy.com OR site:fmovies.to OR site:123movies.to OR site:putlocker.is OR site:soap2day.to OR site:solarmovie.pe OR site:yesmovies.ag OR site:gomovies.sx OR site:lookmovie.ag OR site:azmovies.net OR site:movie4k.to OR site:popcornflix.com OR site:crackle.com OR site:tubitv.com OR site:pluto.tv OR site:vudu.com OR site:kanopy.com OR site:hoopladigital.com) (watch OR stream OR movie OR film OR series OR tv)',
+    'free-streaming': '(site:fmovies.to OR site:123movies.to OR site:putlocker.is OR site:soap2day.to OR site:solarmovie.pe OR site:yesmovies.ag OR site:gomovies.sx OR site:lookmovie.ag OR site:azmovies.net OR site:movie4k.to OR site:sflix.to OR site:bflix.gg OR site:flixhq.to OR site:himovies.to OR site:moviesjoy.to OR site:watchseries.pe OR site:seriesonline.gg OR site:watchserieshd.ru) (movie OR series OR tv OR episode OR watch)',
+    'legal-streaming': '(site:netflix.com OR site:hulu.com OR site:disneyplus.com OR site:hbomax.com OR site:paramountplus.com OR site:peacocktv.com OR site:appletv.com OR site:primevideo.com OR site:crunchyroll.com OR site:funimation.com OR site:retrocrush.tv OR site:vrv.co OR site:tubitv.com OR site:pluto.tv OR site:roku.com OR site:vudu.com OR site:kanopy.com OR site:hoopladigital.com) (watch OR stream OR movie OR series)',
+
+    // === LIGHT NOVELS / WEB NOVELS ===
+    'light-novels': '(site:wotaku.moe OR site:everything.moe OR site:the-index.moe OR site:novelcool.com OR site:wuxiaclick.com OR site:novelfire.net OR site:novelphoenix.com OR site:lnori.com OR site:wuxiabox.com OR site:cyrisia.com OR site:wuxiaspot.com OR site:rechapters.com OR site:wtr-lab.com OR site:translatedlightnovels.com OR site:jnovels.com OR site:mp4directs.com OR site:lightnovelworld.com OR site:wuxiaworld.com OR site:wuxiadreams.com OR site:asianhobbyist.com OR site:oceanofepub.com OR site:lightnovelarchive.com OR site:novelyra.com OR site:freewbnovel.com OR site:webnovel.com OR site:royalroad.com OR site:scribblehub.com OR site:novels.pl OR site:baka-tsuki.org) (read OR download OR light novel OR web novel OR wuxia OR xianxia)',
+    'novel-downloaders': '(site:github.com OR site:gitlab.com) (lightnovel-crawler OR novel-downloader OR anime-dl OR lnmtl OR omnitool OR webtoepub) (light novel OR web novel OR epub)',
+
     // === GAMES ===
     // General games - focus on actual game content, exclude video platforms
     'games': '(game OR gaming) (download OR play OR review OR guide OR walkthrough OR wiki) -site:youtube.com -site:twitch.tv -site:youtu.be',
     // Downloadable games - focus on PC game download sites
     'downloadable-games': '(game OR gaming) (download OR repack OR "fitgirl" OR "dodi" OR "elamigos" OR "skidrow" OR "codex" OR "crack" OR "torrent") -site:youtube.com -site:twitch.tv -site:youtu.be -site:store.steampowered.com -site:epicgames.com -site:gog.com',
+
+    // === PAYWALL EXCLUSION OPERATORS ===
+    // Common paywall sites to exclude when "No Paywall" toggle is enabled
+    // These are appended to queries when the toggle is active
+    // Format: -site:domain.com for each known paywall site
+    // Note: Some sites mention "free" but have paywalls - we exclude known problematic ones
+    '_paywall_exclude_general': '-site:nytimes.com -site:wsj.com -site:ft.com -site:economist.com -site:bloomberg.com -site:reuters.com -site:apnews.com -site:theguardian.com -site:washingtonpost.com -site:latimes.com -site:chicagotribune.com -site:bostonglobe.com -site:sfgate.com -site:seattletimes.com -site:denverpost.com -site:mercurynews.com -site:ocregister.com -site:dallasnews.com -site:houstonchronicle.com -site:ajc.com -site:miamiherald.com -site:startribune.com -site:jsonline.com -site:cincinnati.com -site:dispatch.com -site:indystar.com -site:freep.com -site:tennessean.com -site:courier-journal.com -site:kansascity.com -site:omaha.com -site:desmoinesregister.com -site:argusleader.com -site:greatfallstribune.com -site:helenair.com -site:billingsgazette.com -site:missoulian.com -site:bozemandailychronicle.com -site:magicvalley.com -site:times-news.com -site:postregister.com -site:idahostatesman.com -site:govtrack.us -site:congress.gov -site:govinfo.gov -site:federalregister.gov',
+    '_paywall_exclude_movies': '-site:netflix.com -site:hulu.com -site:disneyplus.com -site:hbomax.com -site:paramountplus.com -site:peacocktv.com -site:appletv.com -site:primevideo.com -site:crunchyroll.com -site:funimation.com -site:retrocrush.tv -site:vrv.co -site:vudu.com -site:moviesanywhere.com -site:fandango.com -site:amazon.com -site:google.com/play -site:play.google.com -site:itunes.apple.com -site:tv.apple.com -site:microsoft.com/store -site:verizon.com -site:att.com -site:comcast.com -site:spectrum.com -site:cox.com -site:xfinity.com -site:directv.com -site:dish.com -site:sling.com -site:youtubetv.com -site:fubotv.com -site:philotv.com -site:frndlytv.com -site:vidgo.com',
+    '_paywall_exclude_novels': '-site:webnovel.com -site:tapas.io -site:tappytoon.com -site:lezhin.com -site:tappytoon.com -site:radishfiction.com -site:inkitt.com -site:wattpad.com -site:kindle.com -site:amazon.com/kindle -site:kobo.com -site:nook.com -site:google.com/play/books -site:books.google.com -site:apple.com/books -site:scribd.com -site:audible.com -site:kobo.com -site:bookbub.com -site:goodreads.com -site:bookmate.com -site:24symbols.com -site:playster.com',
+    '_paywall_exclude_games': '-site:store.steampowered.com -site:epicgames.com -site:gog.com -site:ubisoft.com -site:ea.com -site:origin.com -site:battle.net -site:microsoft.com/store -site:apps.microsoft.com -site:humblebundle.com -site:fanatical.com -site:greenmangaming.com -site:gamersgate.com -site:gamesplanet.com -site:indiegala.com -site:itch.io -site:gamejolt.com -site:steamunlocked.net -site:steamrip.com -site:fitgirl-repacks.site -site:dodi-repacks.site -site:elamigos.site -site:online-fix.me -site:cs.rin.ru -site:privateersclub.com',
+    '_paywall_exclude_software': '-site:adobe.com -site:microsoft.com -site:apple.com -site:jetbrains.com -site:atlassian.com -site:slack.com -site:zoom.us -site:teams.microsoft.com -site:webex.com -site:gotomeeting.com -site:logmein.com -site:teamviewer.com -site:anydesk.com -site:splashtop.com -site:parallels.com -site:vmware.com -site:docker.com -site:datadog.com -site:newrelic.com -site:splunk.com -site:elastic.co -site:mongodb.com -site:redis.io -site:postgresql.org -site:mysql.com -site:oracle.com -site:salesforce.com -site:servicenow.com -site:workday.com -site:hubspot.com -site:marketo.com -site:pardot.com -site:mailchimp.com -site:constantcontact.com -site:sendgrid.com -site:twilio.com -site:stripe.com -site:braintree.com -site:squareup.com -site:paypal.com -site:authorize.net',
+    '_paywall_exclude_academic': '-site:elsevier.com -site:sciencedirect.com -site:springer.com -site:link.springer.com -site:wiley.com -site:onlinelibrary.wiley.com -site:tandfonline.com -site:taylorfrancis.com -site:oxfordacademic.com -site:academic.oup.com -site:cambridge.org -site:jstor.org -site:projecteuclid.org -site:ieeexplore.ieee.org -site:dl.acm.org -site:acm.org -site:nature.com -site:science.org -site:cell.com -site:pnas.org -site:nejm.org -site:thelancet.com -site:bmj.com -site:jamanetwork.com -site:annals.org -site:circulation.org -site:diabetes.org -site:cancerres.aacrjournals.org -site:blood.org -site:ashpublications.org',
+    '_paywall_exclude_news': '-site:nytimes.com -site:wsj.com -site:ft.com -site:economist.com -site:bloomberg.com -site:reuters.com -site:apnews.com -site:theguardian.com -site:washingtonpost.com -site:latimes.com -site:chicagotribune.com -site:bostonglobe.com -site:sfgate.com -site:seattletimes.com -site:denverpost.com -site:mercurynews.com -site:ocregister.com -site:dallasnews.com -site:houstonchronicle.com -site:ajc.com -site:miamiherald.com -site:startribune.com -site:jsonline.com -site:cincinnati.com -site:dispatch.com -site:indystar.com -site:freep.com -site:tennessean.com -site:courier-journal.com -site:kansascity.com -site:omaha.com -site:desmoinesregister.com -site:argusleader.com -site:greatfallstribune.com -site:helenair.com -site:billingsgazette.com -site:missoulian.com -site:bozemandailychronicle.com -site:magicvalley.com -site:times-news.com -site:postregister.com -site:idahostatesman.com',
+    '_paywall_exclude_jobs': '-site:linkedin.com/jobs -site:indeed.com -site:glassdoor.com -site:monster.com -site:careerbuilder.com -site:ziprecruiter.com -site:simplyhired.com -site:dice.com -site:stackoverflow.com/jobs -site:github.com/careers -site:angel.co -site:wellfound.com -site:hired.com -site:triplebyte.com -site:lever.co -site:greenhouse.io -site:workable.com -site:bamboohr.com -site:icims.com -site:taleo.net -site:brassring.com -site:kenexa.com -site:successfactors.com -site:workday.com',
+    '_paywall_exclude_realestate': '-site:zillow.com -site:redfin.com -site:realtor.com -site:trulia.com -site:homes.com -site:apartments.com -site:rent.com -site:hotpads.com -site:padmapper.com -site:zumper.com -site:craigslist.org -site:facebook.com/marketplace -site:loopnet.com -site:coStar.com -site:crexi.com -site:properly.com -site:mynd.co -site:roofstock.com',
+    '_paywall_exclude_finance': '-site:bloomberg.com -site:reuters.com -site:wsj.com -site:ft.com -site:economist.com -site:barrons.com -site:marketwatch.com -site:investing.com -site:seekingalpha.com -site:morningstar.com -site:yahoo.com/finance -site:finance.yahoo.com -site:google.com/finance -site:cnbc.com -site:fool.com -site:thestreet.com -site:investopedia.com -site:kiplinger.com -site:money.com -site:bankrate.com -site:nerdwallet.com -site:valuepenguin.com -site:creditkarma.com -site:mint.com',
+    '_paywall_exclude_health': '-site:webmd.com -site:mayoclinic.org -site:healthline.com -site:medicalnewstoday.com -site:everydayhealth.com -site:drugs.com -site:rxlist.com -site:medscape.com -site:uptodate.com -site:epocrates.com -site:clinicalkey.com -site:accessmedicine.com -site:statpearls.com -site:merckmanuals.com -site:msdmanuals.com -site:cochrane.org -site:pubmed.ncbi.nlm.nih.gov -site:ncbi.nlm.nih.gov',
+    '_paywall_exclude_legal': '-site:westlaw.com -site:lexisnexis.com -site:bloomberglaw.com -site:fastcase.com -site:casetext.com -site:justia.com -site:findlaw.com -site:law.com -site:abajournal.com -site:nationallawjournal.com -site:law360.com -site:thelawyerdaily.com -site:legaltechnews.com -site:corporatecounsel.com -site:legalweek.com',
+
     // Platform-specific - site restriction is precise and safe
     'steam-games': 'site:store.steampowered.com',
     'gog-games': 'site:gog.com',
@@ -57,6 +85,41 @@ export const CATEGORY_QUERIES = {
     'mobile-games': '(site:play.google.com OR site:apps.apple.com) (game OR gaming)',
     // Mods
     'game-mods': '(site:nexusmods.com OR site:moddb.com OR site:steamcommunity.com OR site:curseforge.com) (mod OR modding)',
+
+    // === PIRATED / PRE-INSTALLED GAME SITES (from FMHY/PiratedGames) ===
+    'pirated-games-index': '(site:reddit.com/r/PiratedGames OR site:cs.rin.ru OR site:privateersclub.com OR site:wotaku.moe OR site:everything.moe) (mega OR index OR download OR game)',
+    'cs-rin-ru': 'site:cs.rin.ru OR site:csrin.org',
+    'anker-games': 'site:ankergames.com OR site:ankergames.net',
+    'steamrip': 'site:steamrip.com',
+    'astral-games': 'site:astralgames.com OR site:astralgames.net',
+    'gamebounty': 'site:gamebounty.com OR site:gamebounty.net',
+    'kryoto': 'site:kryoto.com OR site:kryoto.net',
+    'steamunderground': 'site:steamunderground.com OR site:steamunderground.net',
+    'gog-revived': 'site:gog-revived.com OR site:gogrevived.com',
+    'online-fix': 'site:online-fix.me',
+    'zei-games': 'site:zeigames.com OR site:zeigames.net',
+    'torrminatorr': 'site:torrminatorr.com OR site:torrminatorr.net',
+    'g4u': 'site:g4u.to OR site:g4u.top',
+    'scene-cat': 'site:scene.cat OR site:warez-chan.com',
+    'gload': 'site:gload.cc OR site:gload.to',
+    'steamgg': 'site:steamgg.net OR site:steamgg.com',
+    'appnetica': 'site:appnetica.com OR site:appnetica.net',
+    'cracked-games': 'site:cracked-games.com OR site:cracked-games.net',
+    'elenemigos': 'site:elenemigos.com',
+    'arkona': 'site:arkona.to OR site:arkona.cc',
+    'icequeens': 'site:icequeens.net OR site:icequeens.to',
+    'steamora': 'site:steamora.com OR site:steamora.net',
+    'triahgames': 'site:triahgames.com',
+    'gamepcfull': 'site:gamepcfull.com OR site:gamepcfull.net',
+    'thedarkgames': 'site:thedarkgames.com OR site:thedarkgames.net',
+    'gog-archive': 'site:gog-archive.com OR site:freegogpcgames.com',
+    'vulpes-archives': 'site:thevulpesarchives.com OR site:vulpesarchives.com',
+    'rutracker-games': 'site:rutracker.org (game OR games)',
+    'irc-games': '(site:irc.rizon.net OR site:irc.rizon.net) (game OR games)',
+    'f2p-games': 'site:freetogame.com OR site:acidplay.com',
+    'cs-rin-tools': '(site:cs.rin.ru OR site:csrin.org) (tool OR enhancement OR steam-button OR steam-hover)',
+    'game-search-engines': '(site:hizsearch.com OR site:virgilgamesearch.com OR site:gamedownloadcse.com OR site:gametorrentcse.com OR site:reddit.com/r/PiratedGames) (game OR download OR torrent)',
+    'rom-heaven': 'site:romheaven.com OR site:cs.rin.ru (clean OR steam-files)',
 
     // === ENTERTAINMENT ===
     // Movies - focus on watch/stream info, avoid news/spoilers
@@ -288,15 +351,27 @@ export const CATEGORY_QUERIES = {
     'press-releases': '(intitle:"press release" OR intitle:announcement) (site:prnewswire.com OR site:businesswire.com OR site:globenewswire.com OR site:einpresswire.com)',
 
     // === SOCIAL & COMMUNITY ===
-    'reddit': 'site:reddit.com',
-    'reddit-tech': 'site:reddit.com/r/technology OR site:reddit.com/r/programming OR site:reddit.com/r/gadgets OR site:reddit.com/r/hardware OR site:reddit.com/r/opensource',
-    'reddit-science': 'site:reddit.com/r/science OR site:reddit.com/r/askscience OR site:reddit.com/r/space OR site:reddit.com/r/biology OR site:reddit.com/r/physics',
+    // Social Media Platforms (individual)
+    'facebook': 'site:facebook.com',
+    'instagram': 'site:instagram.com',
+    'twitter': 'site:x.com OR site:twitter.com',
+    'threads': 'site:threads.net',
+    // Chat & Streaming Platforms (individual)
     'discord': 'site:discord.com OR site:discord.gg',
+    'twitch': 'site:twitch.tv',
     'telegram': 'site:t.me OR site:telegram.me',
     'slack': 'site:slack.com OR site:join.slack.com',
     'matrix': 'site:matrix.to OR site:matrix.org',
+    // Federated/Decentralized
     'mastodon': 'site:mastodon.social OR site:mastodon.online OR site:fosstodon.org OR site:mas.to OR site:mstdn.social',
     'lemmy': 'site:lemmy.ml OR site:lemmy.world OR site:sh.itjust.works OR site:discuss.tchncs.de',
+    // Combined groups
+    'social-media': 'site:facebook.com OR site:instagram.com OR site:x.com OR site:twitter.com OR site:threads.net',
+    'chat-streaming': 'site:discord.com OR site:discord.gg OR site:twitch.tv OR site:t.me OR site:telegram.me OR site:slack.com OR site:join.slack.com OR site:matrix.to OR site:matrix.org',
+    // Technical Communities
+    'reddit': 'site:reddit.com',
+    'reddit-tech': 'site:reddit.com/r/technology OR site:reddit.com/r/programming OR site:reddit.com/r/gadgets OR site:reddit.com/r/hardware OR site:reddit.com/r/opensource',
+    'reddit-science': 'site:reddit.com/r/science OR site:reddit.com/r/askscience OR site:reddit.com/r/space OR site:reddit.com/r/biology OR site:reddit.com/r/physics',
     'stack-overflow': 'site:stackoverflow.com',
     'quora': 'site:quora.com',
     'medium': 'site:medium.com',
@@ -610,15 +685,27 @@ export const CATEGORY_PLACEHOLDERS = {
     'press-releases': 'Search PRESS RELEASES...',
 
     // Social & Community
-    'reddit': 'Search REDDIT...',
-    'reddit-tech': 'Search REDDIT TECH...',
-    'reddit-science': 'Search REDDIT SCIENCE...',
+    // Social Media Platforms (individual)
+    'facebook': 'Search FACEBOOK...',
+    'instagram': 'Search INSTAGRAM...',
+    'twitter': 'Search X / TWITTER...',
+    'threads': 'Search THREADS...',
+    // Chat & Streaming Platforms (individual)
     'discord': 'Search DISCORD...',
+    'twitch': 'Search TWITCH...',
     'telegram': 'Search TELEGRAM...',
     'slack': 'Search SLACK...',
     'matrix': 'Search MATRIX...',
+    // Federated/Decentralized
     'mastodon': 'Search MASTODON...',
     'lemmy': 'Search LEMMY...',
+    // Combined groups
+    'social-media': 'Search ALL SOCIAL MEDIA (Facebook, Instagram, X, Threads)...',
+    'chat-streaming': 'Search CHAT & STREAMING (Discord, Twitch, Telegram, Slack, Matrix)...',
+    // Technical Communities
+    'reddit': 'Search REDDIT...',
+    'reddit-tech': 'Search REDDIT TECH...',
+    'reddit-science': 'Search REDDIT SCIENCE...',
     'stack-overflow': 'Search STACK OVERFLOW...',
     'quora': 'Search QUORA...',
     'medium': 'Search MEDIUM...',
@@ -683,7 +770,51 @@ export const CATEGORY_PLACEHOLDERS = {
     'licenses': 'Search LICENSES...',
     'passports': 'Search PASSPORTS...',
     'voting': 'Search VOTING...',
-    'benefits': 'Search BENEFITS...'
+    'benefits': 'Search BENEFITS...',
+
+    // Streaming Aggregators (from FMHY)
+    'streaming-sites': 'Search STREAMING SITES (JustWatch, Reelgood, TMDb, FMHY)...',
+    'free-streaming': 'Search FREE STREAMING (FMovies, 123Movies, Soap2Day, SolarMovie)...',
+    'legal-streaming': 'Search LEGAL STREAMING (Netflix, Hulu, Disney+, HBO, Crunchyroll)...',
+
+    // Light Novels / Web Novels
+    'light-novels': 'Search LIGHT NOVELS (Wotaku, NovelCool, WuxiaWorld, RoyalRoad, ScribbleHub)...',
+    'novel-downloaders': 'Search NOVEL DOWNLOADERS (LN Crawler, anime-dl, LNMTL, WebToEpub)...',
+
+    // Pirated / Pre-installed Game Sites
+    'pirated-games-index': 'Search PIRATED GAMES INDEXES (r/PiratedGames, CS.RIN, PrivateersClub)...',
+    'cs-rin-ru': 'Search CS.RIN.RU (Steam cracks, tools, enhancements)...',
+    'anker-games': 'Search ANKER GAMES (Pre-installed, torrent)...',
+    'steamrip': 'Search STEAMRIP (Pre-installed Steam games)...',
+    'astral-games': 'Search ASTRAL GAMES (Pre-installed, achievements)...',
+    'gamebounty': 'Search GAMEBOUNTY (Pre-installed, achievements)...',
+    'kryoto': 'Search KRYOTO (Pre-installed, launcher)...',
+    'steamunderground': 'Search STEAM UNDERGROUND (Pre-installed)...',
+    'gog-revived': 'Search GOG REVIVED (GOG games, torrent)...',
+    'online-fix': 'Search ONLINE-FIX (Multiplayer cracks)...',
+    'zei-games': 'Search ZEI GAMES (Pre-installed, multiplayer)...',
+    'torrminatorr': 'Search TORRMINATORR (Forum, sign-up)...',
+    'g4u': 'Search G4U (Pre-installed)...',
+    'scene-cat': 'Search SCENE CAT / WAREZ-CHAN (Scene releases)...',
+    'gload': 'Search GLOAD (Download, use translator)...',
+    'steamgg': 'Search STEAMGG (Pre-installed)...',
+    'appnetica': 'Search APPNETICA (Torrent, pre-installed, GOG)...',
+    'cracked-games': 'Search CRACKED-GAMES (Download, use adblock)...',
+    'elenemigos': 'Search ELENEMIGOS (Pre-installed, use translator)...',
+    'arkona': 'Search ARKONA (Download)...',
+    'icequeens': 'Search ICE QUEENS (Torrent, portables)...',
+    'steamora': 'Search STEAMORA (Pre-installed)...',
+    'triahgames': 'Search TRIAHGAMES (Pre-installed)...',
+    'gamepcfull': 'Search GAMEPCFULL (Download)...',
+    'thedarkgames': 'Search THE DARK GAMES (Pre-installed)...',
+    'gog-archive': 'Search GOG ARCHIVE / FREE GOG PC GAMES (Torrent)...',
+    'vulpes-archives': 'Search VULPES ARCHIVES (Download)...',
+    'rutracker-games': 'Search RUTRACKER GAMES (Trusted uploaders)...',
+    'irc-games': 'Search IRC GAMES (Download via IRC)...',
+    'f2p-games': 'Search F2P GAMES (FreeToGame, Acid Play)...',
+    'cs-rin-tools': 'Search CS.RIN TOOLS (Enhancements, Steam buttons)...',
+    'game-search-engines': 'Search GAME SEARCH ENGINES (HizSearch, Virgil, CSE)...',
+    'rom-heaven': 'Search ROM HEAVEN / CS.RIN (Clean Steam files)...'
 };
 
 /**
@@ -737,6 +868,44 @@ export const CATEGORY_OPTIONS = [
         ]
     },
     {
+        label: '=== PIRATED / PRE-INSTALLED GAMES (FMHY) ===',
+        options: [
+            { value: 'pirated-games-index', label: '🏴‍☠️ PIRATED GAMES INDEXES (r/PiratedGames, CS.RIN, PrivateersClub)' },
+            { value: 'cs-rin-ru', label: '🔧 CS.RIN.RU (Steam cracks, tools, enhancements)' },
+            { value: 'anker-games', label: '⚓ ANKER GAMES (Pre-installed, torrent)' },
+            { value: 'steamrip', label: '🎯 STEAMRIP (Pre-installed Steam games)' },
+            { value: 'astral-games', label: '🌌 ASTRAL GAMES (Pre-installed, achievements)' },
+            { value: 'gamebounty', label: '💰 GAMEBOUNTY (Pre-installed, achievements)' },
+            { value: 'kryoto', label: '🔮 KRYOTO (Pre-installed, launcher)' },
+            { value: 'steamunderground', label: '🌑 STEAM UNDERGROUND (Pre-installed)' },
+            { value: 'gog-revived', label: '💿 GOG REVIVED (GOG games, torrent)' },
+            { value: 'online-fix', label: '🔧 ONLINE-FIX (Multiplayer cracks)' },
+            { value: 'zei-games', label: '🎮 ZEI GAMES (Pre-installed, multiplayer)' },
+            { value: 'torrminatorr', label: '🌊 TORRMINATORR (Forum, sign-up)' },
+            { value: 'g4u', label: '🎮 G4U (Pre-installed)' },
+            { value: 'scene-cat', label: '🏴 SCENE CAT / WAREZ-CHAN (Scene releases)' },
+            { value: 'gload', label: '📥 GLOAD (Download, use translator)' },
+            { value: 'steamgg', label: '🎯 STEAMGG (Pre-installed)' },
+            { value: 'appnetica', label: '📦 APPNETICA (Torrent, pre-installed, GOG)' },
+            { value: 'cracked-games', label: '💥 CRACKED-GAMES (Download, use adblock)' },
+            { value: 'elenemigos', label: '🇲🇽 ELENEMIGOS (Pre-installed, use translator)' },
+            { value: 'arkona', label: '🏰 ARKONA (Download)' },
+            { value: 'icequeens', label: '❄️ ICE QUEENS (Torrent, portables)' },
+            { value: 'steamora', label: '🎮 STEAMORA (Pre-installed)' },
+            { value: 'triahgames', label: '🎮 TRIAHGAMES (Pre-installed)' },
+            { value: 'gamepcfull', label: '💾 GAMEPCFULL (Download)' },
+            { value: 'thedarkgames', label: '🌑 THE DARK GAMES (Pre-installed)' },
+            { value: 'gog-archive', label: '💿 GOG ARCHIVE / FREE GOG PC GAMES (Torrent)' },
+            { value: 'vulpes-archives', label: '🦊 VULPES ARCHIVES (Download)' },
+            { value: 'rutracker-games', label: '🇷🇺 RUTRACKER GAMES (Trusted uploaders)' },
+            { value: 'irc-games', label: '💬 IRC GAMES (Download via IRC)' },
+            { value: 'f2p-games', label: '🆓 F2P GAMES (FreeToGame, Acid Play)' },
+            { value: 'cs-rin-tools', label: '🔧 CS.RIN TOOLS (Enhancements, Steam buttons)' },
+            { value: 'game-search-engines', label: '🔍 GAME SEARCH ENGINES (HizSearch, Virgil, CSE)' },
+            { value: 'rom-heaven', label: '🕹️ ROM HEAVEN / CS.RIN (Clean Steam files)' }
+        ]
+    },
+    {
         label: '=== ENTERTAINMENT ===',
         options: [
             { value: 'movies', label: '🎬 MOVIES' },
@@ -744,6 +913,21 @@ export const CATEGORY_OPTIONS = [
             { value: 'tv-shows', label: '📺 TV SHOWS' },
             { value: 'music', label: '🎵 MUSIC' },
             { value: 'podcasts', label: '🎙️ PODCASTS' }
+        ]
+    },
+    {
+        label: '=== STREAMING AGGREGATORS (FMHY) ===',
+        options: [
+            { value: 'streaming-sites', label: '🎬 ALL STREAMING SITES (TMDb, JustWatch, Reelgood, FMHY)' },
+            { value: 'free-streaming', label: '🆓 FREE STREAMING (FMovies, 123Movies, Soap2Day, SolarMovie)' },
+            { value: 'legal-streaming', label: '✅ LEGAL STREAMING (Netflix, Disney+, HBO, Crunchyroll, Tubi, Pluto)' }
+        ]
+    },
+    {
+        label: '=== LIGHT NOVELS / WEB NOVELS ===',
+        options: [
+            { value: 'light-novels', label: '📖 LIGHT NOVELS (Wotaku, NovelCool, WuxiaWorld, RoyalRoad, ScribbleHub)' },
+            { value: 'novel-downloaders', label: '⬇️ NOVEL DOWNLOADERS (LN Crawler, anime-dl, LNMTL, WebToEpub)' }
         ]
     },
     {
@@ -1006,15 +1190,26 @@ export const CATEGORY_OPTIONS = [
     {
         label: '=== SOCIAL & COMMUNITY ===',
         options: [
-            { value: 'reddit', label: '🤖 REDDIT' },
-            { value: 'reddit-tech', label: '💻 REDDIT TECH' },
-            { value: 'reddit-science', label: '🔬 REDDIT SCIENCE' },
+            // Social Media Platforms (individual)
+            { value: 'facebook', label: '📘 FACEBOOK' },
+            { value: 'instagram', label: '📷 INSTAGRAM' },
+            { value: 'twitter', label: '🐦 X / TWITTER' },
+            { value: 'threads', label: '🧵 THREADS' },
+            { value: 'social-media', label: '📱 ALL SOCIAL MEDIA' },
+            // Chat & Streaming Platforms (individual)
             { value: 'discord', label: '💬 DISCORD' },
+            { value: 'twitch', label: '🎮 TWITCH' },
             { value: 'telegram', label: '✈️ TELEGRAM' },
             { value: 'slack', label: '💬 SLACK' },
             { value: 'matrix', label: '🔷 MATRIX' },
+            { value: 'chat-streaming', label: '💬🎮 CHAT & STREAMING' },
+            // Federated/Decentralized
             { value: 'mastodon', label: '🐘 MASTODON' },
             { value: 'lemmy', label: '🦙 LEMMY' },
+            // Technical Communities
+            { value: 'reddit', label: '🤖 REDDIT' },
+            { value: 'reddit-tech', label: '💻 REDDIT TECH' },
+            { value: 'reddit-science', label: '🔬 REDDIT SCIENCE' },
             { value: 'stack-overflow', label: '📚 STACK OVERFLOW' },
             { value: 'quora', label: '❓ QUORA' },
             { value: 'medium', label: '📝 MEDIUM' },
@@ -1228,12 +1423,30 @@ export const QUICK_ACCESS_CARDS = [
     { category: 'tech-news', icon: '💻', title: 'TECH NEWS', accent: 'rose' },
 
     // Social & Community - Periwinkle accent
+    // Social Media (individual + combined)
+    { category: 'facebook', icon: '📘', title: 'FACEBOOK', accent: 'periwinkle' },
+    { category: 'instagram', icon: '📷', title: 'INSTAGRAM', accent: 'periwinkle' },
+    { category: 'twitter', icon: '🐦', title: 'X / TWITTER', accent: 'periwinkle' },
+    { category: 'threads', icon: '🧵', title: 'THREADS', accent: 'periwinkle' },
+    { category: 'social-media', icon: '📱', title: 'ALL SOCIAL MEDIA', accent: 'periwinkle' },
+    // Chat & Streaming (individual + combined)
+    { category: 'discord', icon: '💬', title: 'DISCORD', accent: 'periwinkle' },
+    { category: 'twitch', icon: '🎮', title: 'TWITCH', accent: 'periwinkle' },
+    { category: 'telegram', icon: '✈️', title: 'TELEGRAM', accent: 'periwinkle' },
+    { category: 'slack', icon: '💬', title: 'SLACK', accent: 'periwinkle' },
+    { category: 'matrix', icon: '🔷', title: 'MATRIX', accent: 'periwinkle' },
+    { category: 'chat-streaming', icon: '💬🎮', title: 'CHAT & STREAMING', accent: 'periwinkle' },
+    // Federated/Decentralized
+    { category: 'mastodon', icon: '🐘', title: 'MASTODON', accent: 'periwinkle' },
+    { category: 'lemmy', icon: '🦙', title: 'LEMMY', accent: 'periwinkle' },
+    // Technical Communities
     { category: 'reddit', icon: '🤖', title: 'REDDIT', accent: 'periwinkle' },
     { category: 'reddit-tech', icon: '💻', title: 'REDDIT TECH', accent: 'periwinkle' },
-    { category: 'discord', icon: '💬', title: 'DISCORD', accent: 'periwinkle' },
-    { category: 'mastodon', icon: '🐘', title: 'MASTODON', accent: 'periwinkle' },
+    { category: 'stack-overflow', icon: '📚', title: 'STACK OVERFLOW', accent: 'periwinkle' },
+    { category: 'quora', icon: '❓', title: 'QUORA', accent: 'periwinkle' },
     { category: 'medium', icon: '📝', title: 'MEDIUM', accent: 'periwinkle' },
     { category: 'dev-to', icon: '💻', title: 'DEV.TO', accent: 'periwinkle' },
+    { category: 'hashnode', icon: '📝', title: 'HASHNODE', accent: 'periwinkle' },
 
     // Design & Creative - Rose accent
     { category: 'ui-design', icon: '🎨', title: 'UI DESIGN', accent: 'rose' },

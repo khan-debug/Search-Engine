@@ -48,8 +48,23 @@
                     <select id="categorySelect" style="display: none;"></select>
                 </div>
             </div>
+
+            <!-- No Paywall Toggle - Right below category button -->
+            <div class="search-box" style="margin-top: 12px; align-items: center; justify-content: flex-start; gap: 16px;">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--color-ink); user-select: none;">
+                    <input type="checkbox" id="noPaywallToggle" style="width: 20px; height: 20px; accent-color: var(--color-ink); cursor: pointer;">
+                    <span>🚫 NO PAYWALL</span>
+                    <span style="font-size: 0.7rem; color: var(--color-slate); font-weight: 400;">(Excludes known paywall sites)</span>
+                </label>
+            </div>
+
             <button type="submit" class="search-btn">EXECUTE SEARCH</button>
         </form>
+
+        <!-- Global Clear History Button - Same style as Execute Search -->
+        <div class="search-box" style="margin-top: 15px; justify-content: center;">
+            <button type="button" id="clearHistoryBtn" class="search-btn" style="width: auto; min-width: 200px;">🗑️ CLEAR SEARCH HISTORY</button>
+        </div>
 
         <div class="quick-searches">
             <h3>⚡ MODULE ACCESS POINTS ⚡</h3>
@@ -105,14 +120,76 @@
             const searchQuery = query.trim();
             const extraTerms = CATEGORY_QUERIES[category] || '';
 
-            // Build comprehensive query
-            const fullQuery = extraTerms ? `${searchQuery} ${extraTerms}` : searchQuery;
+            // Check if No Paywall toggle is enabled
+            const noPaywallToggle = document.getElementById('noPaywallToggle');
+            let fullQuery = extraTerms ? `${searchQuery} ${extraTerms}` : searchQuery;
+
+            if (noPaywallToggle && noPaywallToggle.checked) {
+                // Map categories to paywall exclusion operators
+                const paywallExclusions = getPaywallExclusion(category);
+                if (paywallExclusions) {
+                    fullQuery += ` ${paywallExclusions}`;
+                }
+            }
 
             // Encode and open in new tab
             window.open(baseUrl + encodeURIComponent(fullQuery), '_blank');
 
             // Add to history
             addToSearchHistory(query, category);
+        }
+
+        /**
+         * GET PAYWALL EXCLUSION OPERATORS BASED ON CATEGORY
+         */
+        function getPaywallExclusion(category) {
+            // Movies/Series/Streaming
+            if (['movies', 'anime-movies', 'tv-shows', 'streaming-sites', 'free-streaming', 'legal-streaming'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_movies'];
+            }
+            // Novels/Light Novels
+            if (['light-novels', 'novel-downloaders'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_novels'];
+            }
+            // Games
+            if (['games', 'downloadable-games', 'steam-games', 'gog-games', 'epic-games', 'ea-games', 'ubisoft-games', 'battlenet-games', 'microsoft-games', 'retro-games', 'itch-games', 'browser-games', 'mobile-games', 'game-mods',
+                'pirated-games-index', 'cs-rin-ru', 'anker-games', 'steamrip', 'astral-games', 'gamebounty', 'kryoto', 'steamunderground', 'gog-revived', 'online-fix', 'zei-games', 'torrminatorr', 'g4u', 'scene-cat', 'gload', 'steamgg', 'appnetica', 'cracked-games', 'elenemigos', 'arkona', 'icequeens', 'steamora', 'triahgames', 'gamepcfull', 'thedarkgames', 'gog-archive', 'vulpes-archives', 'rutracker-games', 'irc-games', 'f2p-games', 'cs-rin-tools', 'game-search-engines', 'rom-heaven'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_games'];
+            }
+            // Software
+            if (['software', 'os', 'programming-languages'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_software'];
+            }
+            // Academic/Research
+            if (['arxiv', 'pubmed', 'scholar', 'semantic-scholar', 'ieee', 'acm', 'springer', 'elsevier', 'researchgate', 'orcid', 'doi', 'openalex', 'papers-with-code', 'huggingface', 'kaggle', 'zenodo', 'figshare', 'dryad', 'ml-papers', 'ml-models', 'ml-datasets', 'llm', 'computer-vision', 'nlp', 'ai-tools'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_academic'];
+            }
+            // News
+            if (['news', 'tech-news', 'science-news', 'press-releases'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_news'];
+            }
+            // Jobs
+            if (['jobs', 'remote-jobs', 'salaries', 'companies', 'startups', 'freelance', 'visa-jobs'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_jobs'];
+            }
+            // Real Estate
+            if (['real-estate', 'rentals', 'commercial-re', 'land'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_realestate'];
+            }
+            // Finance
+            if (['stocks', 'crypto', 'forex', 'commodities', 'bonds', 'etf', 'mutual-funds', 'fintel', 'sec-filings', 'insider-trading', 'defi', 'nft', 'smart-contracts', 'web3', 'blockchain-explorers'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_finance'];
+            }
+            // Health
+            if (['pubmed', 'clinical-trials', 'cochrane', 'nice', 'fda', 'ema', 'mhra', 'health-canada', 'tga', 'pmda', 'cdc', 'who', 'nih', 'nhs', 'mayo-clinic', 'webmd', 'medscape', 'drugs', 'icd'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_health'];
+            }
+            // Legal
+            if (['laws', 'court-cases', 'patents', 'trademarks', 'regulations', 'gdpr', 'contracts', 'terms-of-service', 'privacy-policy', 'cookies', 'accessibility'].includes(category)) {
+                return CATEGORY_QUERIES['_paywall_exclude_legal'];
+            }
+            // General fallback - basic news/media paywall exclusion
+            return CATEGORY_QUERIES['_paywall_exclude_general'];
         }
 
         /**
@@ -233,6 +310,7 @@
             setCategory(value);
         }
 
+
         /**
          * FILTER OPTIONS
          */
@@ -246,9 +324,13 @@
                     visibleGroup = null; // Will be set when we see visible options
                     opt.element.style.display = 'none'; // Hide by default
                 } else {
-                    const matches = normalizedSearch === '' ||
-                        opt.label.toLowerCase().includes(normalizedSearch) ||
-                        opt.value.toLowerCase().includes(normalizedSearch);
+                    let matches = false;
+                    if (normalizedSearch === '') {
+                        matches = true;
+                    } else {
+                        matches = opt.label.toLowerCase().includes(normalizedSearch) ||
+                            opt.value.toLowerCase().includes(normalizedSearch);
+                    }
 
                     opt.element.style.display = matches ? 'block' : 'none';
 
@@ -444,6 +526,14 @@
 
         // Initialize dropdown and cards
         populateCustomSelect();
+
+        /**
+         * SET UP CLEAR HISTORY BUTTON - AFTER ALL FUNCTIONS ARE DEFINED
+         */
+        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+        if (clearHistoryBtn) {
+            clearHistoryBtn.addEventListener('click', clearSearchHistory);
+        }
 
         /**
          * KEYBOARD EVENT LISTENER - Shortcuts
@@ -699,11 +789,14 @@
         }
 
         function showRecentSearches() {
-            const recentContainer = document.getElementById('recentSearches');
-            if (!recentContainer && searchHistory.length === 0) return;
+            // Don't show if there's no history
+            if (searchHistory.length === 0) return;
 
-            const html = `
-                <div style="margin-top: 15px;">
+            const recentContainer = document.getElementById('recentSearches');
+            
+            if (recentContainer) {
+                // Container exists - just update the content
+                recentContainer.innerHTML = `
                     <h4 style="color: var(--color-ink); margin-bottom: 8px; font-size: 0.9rem;">⬡ RECENT SEARCHES</h4>
                     ${searchHistory.slice(0, 3).map(item => `
                         <div onclick="quickSearch('${item.query.replace(/'/g, "\\'")}', '${item.category}')" style="
@@ -722,30 +815,33 @@
                             <span style="font-size: 0.75rem; background: var(--color-surface); padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--color-ink);">📂 ${item.category}</span>
                         </div>
                     `).join('')}
-                    <button onclick="clearSearchHistory()" style="
-                        width: 100%;
-                        padding: 6px 12px;
-                        font-size: 0.75rem;
-                        color: var(--color-ink);
-                        background: var(--pastel-dusty-rose);
-                        border: 1.5px solid var(--color-ink);
-                        border-radius: 9999px;
-                        cursor: pointer;
-                    ">🗑️ Clear History</button>
-                </div>
-            `;
-
-            if (recentContainer) {
-                recentContainer.innerHTML = html;
+                `;
             } else {
+                // Container doesn't exist - create it after the search box
                 const searchBox = document.querySelector('.search-box');
-                const historyDiv = document.createElement('div');
-                historyDiv.id = 'recentSearches';
-                historyDiv.style.marginTop = '15px';
-
-                // Pre-fill with localStorage history
-                const savedHistory = JSON.parse(localStorage.getItem('searchHistory') || '[]');
-                if (savedHistory.length > 0) {
+                if (searchBox && searchBox.parentNode) {
+                    const html = `
+                        <div id="recentSearches" style="margin-top: 15px;">
+                            <h4 style="color: var(--color-ink); margin-bottom: 8px; font-size: 0.9rem;">⬡ RECENT SEARCHES</h4>
+                            ${searchHistory.slice(0, 3).map(item => `
+                                <div onclick="quickSearch('${item.query.replace(/'/g, "\\'")}', '${item.category}')" style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: center;
+                                    padding: 8px 12px;
+                                    background: var(--pastel-mint);
+                                    border: 1.5px solid var(--color-ink);
+                                    border-radius: 9999px;
+                                    margin-bottom: 6px;
+                                    cursor: pointer;
+                                    transition: all 0.2s ease;
+                                " onmouseover="this.style.transform='translate(1px,1px)'; this.style.boxShadow='1px 1px 0px var(--color-ink)'" onmouseout="this.style.transform='none'; this.style.boxShadow='var(--shadow-btn)'">
+                                    <span style="font-size: 0.85rem; color: var(--color-ink);">🔍 ${item.query}</span>
+                                    <span style="font-size: 0.75rem; background: var(--color-surface); padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--color-ink);">📂 ${item.category}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
                     searchBox.parentNode.insertAdjacentHTML('afterend', html);
                 }
             }
@@ -764,17 +860,6 @@
             localStorage.removeItem('searchHistory');
             const container = document.getElementById('recentSearches');
             if (container) container.remove();
-        }
-
-        /**
-         * LOAD SAVED PREFERENCES ON INIT
-         */
-        const savedTheme = localStorage.getItem('searchTheme') || 'light';
-        if (savedTheme === 'system') {
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            switchTheme(prefersDark ? 'dark' : 'light');
-        } else {
-            switchTheme(savedTheme);
         }
 
         // Load search history on load
