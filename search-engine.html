@@ -404,97 +404,15 @@
         <form id="searchForm">
             <div class="search-box">
                 <input type="text" id="searchInput" class="search-input" placeholder="[ ENTER QUERY HERE - e.g., resume, game, python, movie ]" autocomplete="off">
-                <select id="categorySelect">
-                    <!-- GENERAL SEARCHES -->
-                    <optgroup label="=== UNIVERSAL SEARCH ===">
-                        <option value="general" selected>📡 GENERAL SEARCH</option>
-                        <option value="search-any">🔍 SEARCH ANYTHING</option>
-                    </optgroup>
-
-                    <!-- DOCUMENTS - File type specific -->
-                    <optgroup label="=== DOCUMENTS ===">
-                        <option value="documents">📁 ALL DOCUMENTS (PDF, Word, Excel, Text)</option>
-                        <option value="pdf-documents">📄 PDF ONLY</option>
-                        <option value="word-documents">📝 WORD (.doc, .docx)</option>
-                        <option value="excel-documents">📊 EXCEL (.xls, .xlsx)</option>
-                        <option value="ppt-documents">📈 POWERPOINT (.ppt, .pptx)</option>
-                        <option value="text-documents">📄 TEXT (.txt, .md, .rtf)</option>
-                    </optgroup>
-
-                    <!-- SOFTWARE & SYSTEMS -->
-                    <optgroup label="=== SOFTWARE & SYSTEMS ===">
-                        <option value="software">💻 SOFTWARE DOWNLOAD</option>
-                        <option value="os">🖥️ OPERATING SYSTEMS</option>
-                        <option value="programming-languages">📚 PROGRAMMING LANGUAGES</option>
-                    </optgroup>
-
-                    <!-- GAMES - Platform specific -->
-                    <optgroup label="=== GAMES ===">
-                        <option value="games">🎮 ALL GAMES</option>
-                        <option value="steam-games">🎯 STEAM</option>
-                        <option value="gog-games">💿 GOG (DRM-Free)</option>
-                        <option value="epic-games">🚀 EPIC GAMES</option>
-                        <option value="retro-games">🕹️ RETRO / EMULATION</option>
-                        <option value="itch-games">🎨 ITCH.IO (Indie)</option>
-                    </optgroup>
-
-                    <!-- ENTERTAINMENT -->
-                    <optgroup label="=== ENTERTAINMENT ===">
-                        <option value="movies">🎬 MOVIES</option>
-                        <option value="anime-movies">⛩️ ANIME</option>
-                        <option value="tv-shows">📺 TV SHOWS</option>
-                        <option value="music">🎵 MUSIC</option>
-                        <option value="podcasts">🎙️ PODCASTS</option>
-                    </optgroup>
-
-                    <!-- IMAGES & MEDIA -->
-                    <optgroup label="=== IMAGES & MEDIA ===">
-                        <option value="images">🖼️ IMAGES</option>
-                        <option value="wallpapers">📱 WALLPAPERS</option>
-                        <option value="videos">🎥 VIDEOS</option>
-                    </optgroup>
-
-                    <!-- LEARNING & DOCS -->
-                    <optgroup label="=== LEARNING ===">
-                        <option value="documentation">📋 DOCUMENTATION</option>
-                        <option value="tutorials">🎓 TUTORIALS</option>
-                        <option value="courses">🏫 COURSES</option>
-                    </optgroup>
-
-                    <!-- SHOPS -->
-                    <optgroup label="=== SHOPPING ===">
-                        <option value="shopping">🛒 SHOPPING</option>
-                        <option value="deals">💰 DEALS</option>
-                    </optgroup>
-                </select>
+                <select id="categorySelect"></select>
             </div>
             <button type="submit" class="search-btn">EXECUTE SEARCH</button>
         </form>
 
         <div class="quick-searches">
             <h3>⚡ MODULE ACCESS POINTS ⚡</h3>
-            <div class="search-cards">
-                <!-- DOCUMENTS CARDS -->
-                <div class="card" data-accent="butter" onclick="setCategory('documents')">
-                    <div class="card-icon">📁</div>
-                    <div class="card-title">ALL DOCUMENTS</div>
-                </div>
-                <div class="card" data-accent="butter" onclick="setCategory('pdf-documents')">
-                    <div class="card-icon">📄</div>
-                    <div class="card-title">PDF</div>
-                </div>
-                <div class="card" data-accent="butter" onclick="setCategory('word-documents')">
-                    <div class="card-icon">📝</div>
-                    <div class="card-title">WORD</div>
-                </div>
-                <div class="card" data-accent="butter" onclick="setCategory('excel-documents')">
-                    <div class="card-icon">📊</div>
-                    <div class="card-title">EXCEL</div>
-                </div>
-                <div class="card" data-accent="butter" onclick="setCategory('ppt-documents')">
-                    <div class="card-icon">📈</div>
-                    <div class="card-title">POWERPOINT</div>
-                </div>
+            <div class="search-cards" id="searchCards"></div>
+        </div>
 
                 <!-- SOFTWARE & SYSTEMS CARDS -->
                 <div class="card" data-accent="periwinkle" onclick="setCategory('software')">
@@ -609,15 +527,25 @@
         </div>
     </div>
 
-    <script>
+    <script type="module">
         // ============================================
         // SEARCH TERMINAL v2.0 - EXTENDED MODE
         // Comprehensive Category System
         // ============================================
 
+        import {
+            CATEGORY_QUERIES,
+            CATEGORY_PLACEHOLDERS,
+            CATEGORY_OPTIONS,
+            QUICK_ACCESS_CARDS,
+            KEYBOARD_SHORTCUTS,
+            HELP_CONTENT
+        } from './search-categories.js';
+
         const searchForm = document.getElementById('searchForm');
         const searchInput = document.getElementById('searchInput');
         const categorySelect = document.getElementById('categorySelect');
+        const searchCards = document.getElementById('searchCards');
 
         /**
          * SEARCH URL - Build optimized Google query based on category
@@ -627,7 +555,7 @@
 
             const baseUrl = 'https://www.google.com/search?udm=14&q=';
             const searchQuery = query.trim();
-            const extraTerms = getCategoryQuery(category);
+            const extraTerms = CATEGORY_QUERIES[category] || '';
 
             // Build comprehensive query
             const fullQuery = extraTerms ? `${searchQuery} ${extraTerms}` : searchQuery;
@@ -637,83 +565,6 @@
 
             // Add to history
             addToSearchHistory(query, category);
-        }
-
-        /**
-         * CATEGORY QUERY MAPPINGS - Advanced Google operators for focused results
-         * Carefully crafted to be precise but not overly restrictive
-         */
-        function getCategoryQuery(category) {
-            const categoryQueries = {
-                // === UNIVERSAL SEARCHES ===
-                'general': '',
-                'search-any': '',
-
-                // === DOCUMENTS ===
-                // Broad document search - all common file types, no restrictive operators
-                'documents': 'filetype:pdf OR filetype:doc OR filetype:docx OR filetype:xls OR filetype:xlsx OR filetype:ppt OR filetype:pptx OR filetype:txt OR filetype:md OR filetype:rtf OR filetype:odt OR filetype:ods OR filetype:odp',
-                // Specific file types - just the filetype operator, let Google rank relevance
-                'pdf-documents': 'filetype:pdf',
-                'word-documents': 'filetype:doc OR filetype:docx',
-                'excel-documents': 'filetype:xls OR filetype:xlsx OR filetype:csv',
-                'ppt-documents': 'filetype:ppt OR filetype:pptx',
-                'text-documents': 'filetype:txt OR filetype:md OR filetype:rtf OR filetype:log OR filetype:ini OR filetype:cfg OR filetype:conf OR filetype:yaml OR filetype:yml OR filetype:json OR filetype:xml OR filetype:csv',
-
-                // === SOFTWARE & SYSTEMS ===
-                // Software downloads - focus on download pages, avoid marketing fluff
-                'software': '(intitle:download OR inurl:download OR inurl:get) software',
-                // OS ISOs - target actual download/install pages
-                'os': '(intitle:ISO OR inurl:iso OR intitle:install OR intitle:download) (operating system OR OS OR linux OR windows OR macOS)',
-                // Programming - focus on docs, references, official sources
-                'programming-languages': '(intitle:documentation OR intitle:reference OR intitle:guide OR inurl:docs OR inurl:reference) (programming OR language OR syntax)',
-
-                // === GAMES ===
-                // General games - broad but focused on actual game content
-                'games': '(game OR gaming) (download OR play OR review OR guide)',
-                // Platform-specific - site restriction is precise and safe
-                'steam-games': 'site:store.steampowered.com',
-                'gog-games': 'site:gog.com',
-                'epic-games': 'site:epicgames.com',
-                // Retro - emulation and ROM sites, but not too restrictive
-                'retro-games': '(retro OR classic OR emulation OR ROM) (game OR console OR arcade) -site:youtube.com -site:twitch.tv',
-                'itch-games': 'site:itch.io',
-
-                // === ENTERTAINMENT ===
-                // Movies - focus on watch/stream info, avoid news/spoilers
-                'movies': '(intitle:watch OR intitle:stream OR intitle:download OR inurl:watch) (movie OR film) -trailer -news -review',
-                // Anime - similar to movies but anime-specific
-                'anime-movies': '(intitle:watch OR intitle:stream OR intitle:episode) (anime OR アニメ) -trailer -news',
-                // TV Shows - focus on episodes/seasons
-                'tv-shows': '(intitle:watch OR intitle:stream OR intitle:episode OR intitle:season) (TV OR series OR show) -trailer -news -recap',
-                // Music - focus on audio/lyrics/streaming
-                'music': '(intitle:lyrics OR intitle:listen OR intitle:stream OR inurl:music OR inurl:audio) (song OR album OR artist OR track) -video -cover -remix',
-                // Podcasts - focus on episodes/platforms
-                'podcasts': '(intitle:episode OR intitle:podcast OR inurl:podcast OR inurl:episode) (podcast OR audio) -video',
-
-                // === IMAGES & MEDIA ===
-                // Images - broad image search
-                'images': '(intitle:image OR intitle:photo OR intitle:wallpaper OR inurl:image OR inurl:photo) -site:pinterest.com',
-                // Wallpapers - resolution-focused
-                'wallpapers': '(intitle:wallpaper OR intitle:background) (4K OR 1080p OR 1440p OR 2160p OR HD) -site:pinterest.com',
-                // Videos - video content focus
-                'videos': '(intitle:video OR intitle:watch OR inurl:video) -site:youtube.com -site:tiktok.com -shorts',
-
-                // === LEARNING & DOCUMENTATION ===
-                // Documentation - official docs, guides, manuals
-                'documentation': '(intitle:documentation OR intitle:docs OR intitle:manual OR intitle:guide OR intitle:reference OR inurl:docs OR inurl:documentation OR inurl:guide) -site:youtube.com -site:udemy.com -site:coursera.org',
-                // Tutorials - how-to content
-                'tutorials': '(intitle:tutorial OR intitle:how-to OR intitle:guide OR intitle:walkthrough OR inurl:tutorial OR inurl:how-to) -site:youtube.com',
-                // Courses - structured learning
-                'courses': '(intitle:course OR intitle:class OR intitle:training OR intitle:certification OR inurl:course OR inurl:learn) -site:youtube.com',
-
-                // === SHOPPING ===
-                // Shopping - product pages, prices, buy
-                'shopping': '(intitle:buy OR intitle:price OR intitle:shop OR inurl:product OR inurl:shop OR inurl:buy) -site:youtube.com -review -comparison',
-                // Deals - discounts, sales
-                'deals': '(intitle:deal OR intitle:discount OR intitle:sale OR intitle:coupon OR intitle:promo OR inurl:deal OR inurl:discount OR inurl:sale) -site:youtube.com'
-            };
-
-            return categoryQueries[category] || '';
         }
 
         /**
@@ -727,61 +578,48 @@
         });
 
         /**
+         * POPULATE CATEGORY DROPDOWN
+         */
+        function populateCategorySelect() {
+            CATEGORY_OPTIONS.forEach(group => {
+                const optgroup = document.createElement('optgroup');
+                optgroup.label = group.label;
+                group.options.forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt.value;
+                    option.textContent = opt.label;
+                    if (opt.value === 'general') option.selected = true;
+                    optgroup.appendChild(option);
+                });
+                categorySelect.appendChild(optgroup);
+            });
+        }
+
+        /**
+         * POPULATE QUICK ACCESS CARDS
+         */
+        function populateQuickAccessCards() {
+            QUICK_ACCESS_CARDS.forEach(card => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'card';
+                cardEl.dataset.accent = card.accent;
+                cardEl.onclick = () => setCategory(card.category);
+                cardEl.innerHTML = `
+                    <div class="card-icon">${card.icon}</div>
+                    <div class="card-title">${card.title}</div>
+                `;
+                searchCards.appendChild(cardEl);
+            });
+        }
+
+        /**
          * SET CATEGORY - Update placeholder and focus
          */
         function setCategory(category) {
             categorySelect.value = category;
 
             // Dynamic placeholder based on category type
-            const placeholders = {
-                // Documents
-                'documents': 'Search any document (resume, report, budget, slides)...',
-                'pdf-documents': 'Search PDF files (CV, resume, manual, ebook)...',
-                'word-documents': 'Search Word files (resume, letter, report)...',
-                'excel-documents': 'Search Excel files (budget, spreadsheet, data)...',
-                'ppt-documents': 'Search PowerPoint files (slides, presentation, pitch)...',
-                'text-documents': 'Search text files (notes, readme, config, log)...',
-
-                // Software & Systems
-                'software': 'Enter SOFTWARE name (Adobe, Microsoft, Zoom, VLC)...',
-                'os': 'Enter OPERATING SYSTEM (Windows 11, Ubuntu, macOS, Arch)...',
-                'programming-languages': 'Enter LANGUAGE or TOPIC (Python, Java, Rust, React)...',
-
-                // Games
-                'games': 'Enter GAME name (Cyberpunk, Elden Ring, Stardew Valley)...',
-                'steam-games': 'Enter STEAM game name...',
-                'gog-games': 'Enter GOG game name...',
-                'epic-games': 'Enter EPIC game name...',
-                'retro-games': 'Enter RETRO game (SNES, NES, DOS, PS1)...',
-                'itch-games': 'Enter INDIE game name...',
-
-                // Entertainment
-                'movies': 'Enter MOVIE name (Inception, Matrix, Dune)...',
-                'anime-movies': 'Enter ANIME name (Attack on Titan, Spirited Away)...',
-                'tv-shows': 'Enter TV SHOW (Breaking Bad, Dark, The Office)...',
-                'music': 'Enter SONG, ALBUM or ARTIST...',
-                'podcasts': 'Enter PODCAST name...',
-
-                // Images & Media
-                'images': 'Enter IMAGE subject (nature, city, abstract, portrait)...',
-                'wallpapers': 'Enter WALLPAPER type (4K, gaming, minimal, anime)...',
-                'videos': 'Enter VIDEO topic...',
-
-                // Learning
-                'documentation': 'Search DOCUMENTATION (API, library, framework)...',
-                'tutorials': 'Search TUTORIAL (how-to, guide, step-by-step)...',
-                'courses': 'Search COURSE (topic, platform, certification)...',
-
-                // Shopping
-                'shopping': 'Enter PRODUCT to buy...',
-                'deals': 'Search DEALS and discounts...',
-
-                // General
-                'general': 'Enter ANY search term...',
-                'search-any': 'Enter ANY search term...'
-            };
-
-            const customPlaceholder = placeholders[category];
+            const customPlaceholder = CATEGORY_PLACEHOLDERS[category];
             if (customPlaceholder) {
                 searchInput.placeholder = `[ ${customPlaceholder} ]`;
             } else {
@@ -792,18 +630,9 @@
             setTimeout(() => searchInput.focus(), 100);
         }
 
-        /**
-         * CARD CLICK HANDLER - Set category on card click
-         */
-        document.querySelectorAll('.card').forEach(card => {
-            card.addEventListener('click', (e) => {
-                const category = e.currentTarget.getAttribute('onclick').match(/'([^']+)'/)[1];
-                setCategory(category);
-            });
-
-            // Add hover effect for cards
-            card.style.cursor = 'pointer';
-        });
+        // Initialize dropdown and cards
+        populateCategorySelect();
+        populateQuickAccessCards();
 
         /**
          * KEYBOARD EVENT LISTENER - Shortcuts
@@ -880,24 +709,13 @@
                 </h2>
                 <div style="color: #ff00ff; font-size: 1.1rem; line-height: 1.8;">
                     <strong>KEYBOARD SHORTCUTS:</strong><br>
-                    F1 - This help dialog<br>
-                    Ctrl+G - Quick go to Games<br>
-                    Ctrl+M - Quick go to Movies<br>
-                    Ctrl+S - Submit search immediately<br>
-                    ESC - Close dialog<br><br>
+                    ${HELP_CONTENT.shortcuts.join('<br>')}<br><br>
 
                     <strong>CATEGORIES:</strong><br>
-                    📡 GENERAL - Universal search<br>
-                    💻 SOFTWARE/OS - Programs & operating systems<br>
-                    🎮 GAMES - All game platforms<br>
-                    🎬 MOVIES/TV - Films and series<br>
-                    🖼️ IMAGES/WALLPAPERS - Visual content<br>
-                    📋 DOCUMENTATION - Technical docs & manuals<br>
-                    🎵 MUSIC - Audio files & streaming<br><br>
+                    ${HELP_CONTENT.categories.join('<br>')}<br><br>
 
                     <strong>NOTES:</strong><br>
-                    • Use specific search terms for best results<br>
-                    • All searches redirect to Google Specialized Results
+                    ${HELP_CONTENT.notes.join('<br>')}
                 </div>
             `;
 
@@ -992,6 +810,21 @@
                 z-index: 4000;
             `;
 
+            const shortcutsHtml = KEYBOARD_SHORTCUTS.map(s => `
+                <div style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 12px;
+                    background: var(--color-canvas);
+                    border: 1.5px solid var(--color-ink);
+                    border-radius: 12px;
+                ">
+                    <span style="font-weight: 600;">${s.key}</span>
+                    <span style="color: #7A756D; font-size: 0.9rem;">${s.action}</span>
+                </div>
+            `).join('');
+
             modal.innerHTML = `
                 <div style="
                     background: var(--color-surface);
@@ -1012,83 +845,7 @@
                     ">⌨️ KEYBOARD SHORTCUTS</h3>
 
                     <div style="display: grid; gap: 10px;">
-                        <div style="
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: center;
-                            padding: 12px;
-                            background: var(--color-canvas);
-                            border: 1.5px solid var(--color-ink);
-                            border-radius: 12px;
-                        ">
-                            <span style="font-weight: 600;">F1</span>
-                            <span style="color: #7A756D; font-size: 0.9rem;">Help Dialog</span>
-                        </div>
-
-                        <div style="
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: center;
-                            padding: 12px;
-                            background: var(--color-canvas);
-                            border: 1.5px solid var(--color-ink);
-                            border-radius: 12px;
-                        ">
-                            <span style="font-weight: 600;">F5</span>
-                            <span style="color: #7A756D; font-size: 0.9rem;">Refresh Search</span>
-                        </div>
-
-                        <div style="
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: center;
-                            padding: 12px;
-                            background: var(--color-canvas);
-                            border: 1.5px solid var(--color-ink);
-                            border-radius: 12px;
-                        ">
-                            <span style="font-weight: 600;">Ctrl+G</span>
-                            <span style="color: #7A756D; font-size: 0.9rem;">Jump to Games</span>
-                        </div>
-
-                        <div style="
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: center;
-                            padding: 12px;
-                            background: var(--color-canvas);
-                            border: 1.5px solid var(--color-ink);
-                            border-radius: 12px;
-                        ">
-                            <span style="font-weight: 600;">Ctrl+M</span>
-                            <span style="color: #7A756D; font-size: 0.9rem;">Jump to Movies</span>
-                        </div>
-
-                        <div style="
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: center;
-                            padding: 12px;
-                            background: var(--color-canvas);
-                            border: 1.5px solid var(--color-ink);
-                            border-radius: 12px;
-                        ">
-                            <span style="font-weight: 600;">Ctrl+S</span>
-                            <span style="color: #7A756D; font-size: 0.9rem;">Submit Search</span>
-                        </div>
-
-                        <div style="
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: center;
-                            padding: 12px;
-                            background: var(--color-canvas);
-                            border: 1.5px solid var(--color-ink);
-                            border-radius: 12px;
-                        ">
-                            <span style="font-weight: 600;">?</span>
-                            <span style="color: #7A756D; font-size: 0.9rem;">Show Shortcuts (This)</span>
-                        </div>
+                        ${shortcutsHtml}
                     </div>
 
                     <button onclick="closeKeyboardShortcutsModal()" style="

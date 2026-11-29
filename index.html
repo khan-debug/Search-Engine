@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy-focused search engine using direct Google searches with advanced operators - no AI processing of your data">
+    <title>RETRO SEARCH TERMINAL</title>
+
+    <!-- Warm Retro Neo-Brutalist Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Scanline Overlay - Subtle retro CRT effect -->
+    <div class="scanline"></div>
+
+    <div class="container">
+        <h1>🕹️ SEARCH TERMINAL 🕹️</h1>
+
+        <!-- Theme Switcher Buttons -->
+        <div class="theme-switcher" style="margin-bottom: 20px;">
+            <button class="theme-btn active" onclick="switchTheme('light')" id="lightThemeBtn">☀️ Light (Default)</button>
+            <button class="theme-btn" onclick="switchTheme('dark')" id="darkThemeBtn">🌙 Dark Mode</button>
+            <button class="theme-btn" onclick="switchTheme('system')" id="systemThemeBtn">💻 System</button>
+        </div>
+
+        <p class="subtitle">* ACCESSING DATABASE... * NO AI SLOP - PURE DATA *</p>
+
+        <form id="searchForm">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="[ ENTER QUERY HERE - e.g., resume, game, python, movie ]" autocomplete="off">
+
+                <!-- Custom Searchable Dropdown -->
+                <div class="custom-select-wrapper" id="customSelectWrapper">
+                    <div class="custom-select-trigger" id="customSelectTrigger">
+                        <span class="custom-select-value" id="customSelectValue">📡 GENERAL SEARCH</span>
+                        <span class="custom-select-arrow">▼</span>
+                    </div>
+                    <div class="custom-select-dropdown" id="customSelectDropdown">
+                        <input type="text" class="custom-select-search" id="customSelectSearch" placeholder="[ SEARCH CATEGORIES... ]" autocomplete="off">
+                        <div class="custom-select-options" id="customSelectOptions"></div>
+                    </div>
+                    <!-- Hidden native select for form submission compatibility -->
+                    <select id="categorySelect" style="display: none;"></select>
+                </div>
+            </div>
+            <button type="submit" class="search-btn">EXECUTE SEARCH</button>
+        </form>
+
+        <div class="quick-searches">
+            <h3>⚡ MODULE ACCESS POINTS ⚡</h3>
+            <div class="search-cards" id="searchCards"></div>
+        </div>
+
+        <div class="status-bar">
+            [ SYSTEM STATUS: ONLINE ] [ CONNECTION: SECURE ] [ VERSION: 2.0 EXTENDED ]
+        </div>
+    </div>
+
+    <script type="module">
+        // ============================================
+        // SEARCH TERMINAL v2.0 - EXTENDED MODE
+        // Comprehensive Category System
+        // ============================================
+
+        import {
+            CATEGORY_QUERIES,
+            CATEGORY_PLACEHOLDERS,
+            CATEGORY_OPTIONS,
+            QUICK_ACCESS_CARDS,
+            KEYBOARD_SHORTCUTS,
+            HELP_CONTENT
+        } from './search-categories.js';
+
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+        const categorySelect = document.getElementById('categorySelect'); // Hidden native select
+        const searchCards = document.getElementById('searchCards');
+
+        // Custom dropdown elements
+        const customSelectWrapper = document.getElementById('customSelectWrapper');
+        const customSelectTrigger = document.getElementById('customSelectTrigger');
+        const customSelectDropdown = document.getElementById('customSelectDropdown');
+        const customSelectSearch = document.getElementById('customSelectSearch');
+        const customSelectOptions = document.getElementById('customSelectOptions');
+        const customSelectValue = document.getElementById('customSelectValue');
+
+        let isDropdownOpen = false;
+        let allOptions = []; // Store all option elements for filtering
+
+        /**
+         * SEARCH URL - Build optimized Google query based on category
+         */
+        function setSearchUrl(query, category) {
+            if (!query.trim()) return;
+
+            const baseUrl = 'https://www.google.com/search?udm=14&q=';
+            const searchQuery = query.trim();
+            const extraTerms = CATEGORY_QUERIES[category] || '';
+
+            // Build comprehensive query
+            const fullQuery = extraTerms ? `${searchQuery} ${extraTerms}` : searchQuery;
+
+            // Encode and open in new tab
+            window.open(baseUrl + encodeURIComponent(fullQuery), '_blank');
+
+            // Add to history
+            addToSearchHistory(query, category);
+        }
+
+        /**
+         * FORM SUBMIT HANDLER
+         */
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const selectedCategory = categorySelect.value;
+            setSearchUrl(searchInput.value, selectedCategory);
+        });
+
+        /**
+         * POPULATE CUSTOM SELECT DROPDOWN
+         */
+        function populateCustomSelect() {
+            customSelectOptions.innerHTML = '';
+            allOptions = [];
+
+            CATEGORY_OPTIONS.forEach(group => {
+                // Create optgroup label
+                const optgroupLabel = document.createElement('div');
+                optgroupLabel.className = 'custom-select-optgroup';
+                optgroupLabel.textContent = group.label;
+                customSelectOptions.appendChild(optgroupLabel);
+                allOptions.push({ element: optgroupLabel, group: group, isGroup: true });
+
+                group.options.forEach(opt => {
+                    const optionEl = document.createElement('div');
+                    optionEl.className = 'custom-select-option';
+                    optionEl.dataset.value = opt.value;
+                    optionEl.dataset.label = opt.label;
+                    optionEl.textContent = opt.label;
+                    if (opt.value === 'general') {
+                        optionEl.classList.add('selected');
+                        customSelectValue.textContent = opt.label;
+                        categorySelect.value = opt.value;
+                    }
+                    customSelectOptions.appendChild(optionEl);
+                    allOptions.push({ element: optionEl, value: opt.value, label: opt.label, isGroup: false });
+
+                    // Click handler for option
+                    optionEl.addEventListener('click', () => selectOption(opt.value, opt.label));
+                });
+            });
+
+            // Populate hidden native select for compatibility
+            CATEGORY_OPTIONS.forEach(group => {
+                const optgroup = document.createElement('optgroup');
+                optgroup.label = group.label;
+                group.options.forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt.value;
+                    option.textContent = opt.label;
+                    if (opt.value === 'general') option.selected = true;
+                    optgroup.appendChild(option);
+                });
+                categorySelect.appendChild(optgroup);
+            });
+        }
+
+        /**
+         * SELECT OPTION HANDLER
+         */
+        function selectOption(value, label) {
+            // Update hidden native select
+            categorySelect.value = value;
+
+            // Update trigger display
+            customSelectValue.textContent = label;
+
+            // Update selected state in dropdown
+            allOptions.forEach(opt => {
+                if (!opt.isGroup) {
+                    opt.element.classList.toggle('selected', opt.value === value);
+                }
+            });
+
+            // Close dropdown
+            closeDropdown();
+
+            // Clear search
+            customSelectSearch.value = '';
+            filterOptions('');
+
+            // Update placeholder and focus main search
+            setCategory(value);
+        }
+
+        /**
+         * FILTER OPTIONS
+         */
+        function filterOptions(searchText) {
+            const normalizedSearch = searchText.toLowerCase().trim();
+
+            let visibleGroup = null;
+            allOptions.forEach(opt => {
+                if (opt.isGroup) {
+                    // For groups, check if any child options will be visible
+                    visibleGroup = null; // Will be set when we see visible options
+                    opt.element.style.display = 'none'; // Hide by default
+                } else {
+                    const matches = normalizedSearch === '' ||
+                        opt.label.toLowerCase().includes(normalizedSearch) ||
+                        opt.value.toLowerCase().includes(normalizedSearch);
+
+                    opt.element.style.display = matches ? 'block' : 'none';
+
+                    // Show group label if this option is visible
+                    if (matches) {
+                        // Find the preceding group label
+                        let prev = opt.element.previousElementSibling;
+                        while (prev && !prev.classList.contains('custom-select-optgroup')) {
+                            prev = prev.previousElementSibling;
+                        }
+                        if (prev) prev.style.display = 'block';
+                    }
+                }
+            });
+        }
+
+        /**
+         * TOGGLE DROPDOWN
+         */
+        function toggleDropdown() {
+            if (isDropdownOpen) {
+                closeDropdown();
+            } else {
+                openDropdown();
+            }
+        }
+
+        function openDropdown() {
+            isDropdownOpen = true;
+            customSelectDropdown.classList.add('open');
+            customSelectTrigger.classList.add('open');
+            customSelectSearch.focus();
+        }
+
+        function closeDropdown() {
+            isDropdownOpen = false;
+            customSelectDropdown.classList.remove('open');
+            customSelectTrigger.classList.remove('open');
+            customSelectSearch.value = '';
+            filterOptions('');
+        }
+
+        // Trigger click
+        customSelectTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDropdown();
+        });
+
+        // Search input - prevent closing dropdown
+        customSelectSearch.addEventListener('click', (e) => e.stopPropagation());
+        customSelectSearch.addEventListener('input', (e) => filterOptions(e.target.value));
+
+        // Keyboard navigation in dropdown
+        customSelectSearch.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDropdown();
+            } else if (e.key === 'Enter') {
+                // Select first visible option
+                const visibleOption = customSelectOptions.querySelector('.custom-select-option[style*="block"], .custom-select-option:not([style*="none"])');
+                if (visibleOption) {
+                    selectOption(visibleOption.dataset.value, visibleOption.dataset.label);
+                }
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                focusNextOption(1);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                focusNextOption(-1);
+            }
+        });
+
+        function focusNextOption(direction) {
+            const visibleOptions = Array.from(customSelectOptions.querySelectorAll('.custom-select-option'))
+                .filter(el => el.style.display !== 'none');
+
+            if (visibleOptions.length === 0) return;
+
+            const currentFocused = customSelectOptions.querySelector('.custom-select-option.focused');
+            let nextIndex = 0;
+
+            if (currentFocused) {
+                const currentIndex = visibleOptions.indexOf(currentFocused);
+                nextIndex = (currentIndex + direction + visibleOptions.length) % visibleOptions.length;
+                currentFocused.classList.remove('focused');
+            }
+
+            visibleOptions[nextIndex].classList.add('focused');
+            visibleOptions[nextIndex].scrollIntoView({ block: 'nearest' });
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (isDropdownOpen && !customSelectWrapper.contains(e.target)) {
+                closeDropdown();
+            }
+        });
+
+        /**
+         * POPULATE QUICK ACCESS CARDS
+         */
+        function populateQuickAccessCards() {
+            QUICK_ACCESS_CARDS.forEach(card => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'card';
+                cardEl.dataset.accent = card.accent;
+                cardEl.onclick = () => setCategory(card.category);
+                cardEl.innerHTML = `
+                    <div class="card-icon">${card.icon}</div>
+                    <div class="card-title">${card.title}</div>
+                `;
+                searchCards.appendChild(cardEl);
+            });
+        }
+
+        /**
+         * SET CATEGORY - Update placeholder and focus
+         */
+        function setCategory(category) {
+            // Update hidden select
+            categorySelect.value = category;
+
+            // Update custom select display
+            const option = allOptions.find(o => !o.isGroup && o.value === category);
+            if (option) {
+                customSelectValue.textContent = option.label;
+                allOptions.forEach(opt => {
+                    if (!opt.isGroup) {
+                        opt.element.classList.toggle('selected', opt.value === category);
+                    }
+                });
+            }
+
+            // Dynamic placeholder based on category type
+            const customPlaceholder = CATEGORY_PLACEHOLDERS[category];
+            if (customPlaceholder) {
+                searchInput.placeholder = `[ ${customPlaceholder} ]`;
+            } else {
+                searchInput.placeholder = '[ ENTER SEARCH TERM... ]';
+            }
+
+            // Focus input after category selection
+            setTimeout(() => searchInput.focus(), 100);
+        }
+
+        // Initialize dropdown and cards
+        populateCustomSelect();
+        populateQuickAccessCards();
+
+        /**
+         * KEYBOARD EVENT LISTENER - Shortcuts
+         */
+        document.addEventListener('keydown', function(e) {
+            // Show shortcuts on ? or Ctrl+H
+            if (e.key === '?' || (e.ctrlKey && e.key.toLowerCase() === 'h')) {
+                e.preventDefault();
+                showKeyboardShortcutsModal();
+                return;
+            }
+
+            // Close modal on ESC
+            if (e.key === 'Escape') {
+                closeKeyboardShortcutsModal();
+                closeDropdown(); // Also close custom dropdown
+                return;
+            }
+        });
+
+        /**
+         * KEYBOARD NAVIGATION - Hotkey support
+         */
+        document.addEventListener('keydown', function(e) {
+            // F1 - Help
+            if (e.key === 'F1') {
+                e.preventDefault();
+                showHelpDialog();
+            }
+
+            // Ctrl+G - Go to Games
+            if (e.ctrlKey && e.key.toLowerCase() === 'g') {
+                e.preventDefault();
+                setCategory('games');
+                searchInput.placeholder = '[ ENTER GAME NAME... ]';
+            }
+
+            // Ctrl+M - Go to Movies
+            if (e.ctrlKey && e.key.toLowerCase() === 'm') {
+                e.preventDefault();
+                setCategory('movies');
+                searchInput.placeholder = '[ ENTER MOVIE NAME... ]';
+            }
+
+            // Ctrl+S - Quick Search (submit without changing category)
+            if (e.ctrlKey && e.key.toLowerCase() === 's') {
+                e.preventDefault();
+                setSearchUrl(searchInput.value, categorySelect.value);
+            }
+        });
+
+        /**
+         * HELP DIALOG - Retro-style help window
+         */
+        function showHelpDialog() {
+            const dialog = document.createElement('div');
+            dialog.id = 'helpDialog';
+            dialog.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: var(--color-canvas);
+                border: 4px solid var(--color-ink);
+                padding: 20px;
+                max-width: 600px;
+                z-index: 9999;
+                font-family: 'VT323', monospace;
+                color: var(--color-ink);
+            `;
+
+            dialog.innerHTML = `
+                <h2 style="color: var(--color-ink); text-align: center; margin-bottom: 15px; font-family: 'Fraunces', serif;">
+                    ⌂ HELP MENU - RETRO SEARCH TERMINAL ⌂
+                </h2>
+                <div style="color: var(--color-slate); font-size: 1.1rem; line-height: 1.8;">
+                    <strong style="color: var(--color-ink);">KEYBOARD SHORTCUTS:</strong><br>
+                    ${HELP_CONTENT.shortcuts.join('<br>')}<br><br>
+
+                    <strong style="color: var(--color-ink);">CATEGORIES:</strong><br>
+                    ${HELP_CONTENT.categories.join('<br>')}<br><br>
+
+                    <strong style="color: var(--color-ink);">NOTES:</strong><br>
+                    ${HELP_CONTENT.notes.join('<br>')}
+                </div>
+            `;
+
+            document.body.appendChild(dialog);
+
+            // Click outside to close
+            dialog.addEventListener('click', (e) => {
+                if (e.target === dialog) {
+                    dialog.remove();
+                }
+            });
+
+            // ESC key to close
+            const escHandler = function(e) {
+                if (e.key === 'Escape') {
+                    dialog.remove();
+                    document.removeEventListener('keydown', escHandler);
+                }
+            };
+            document.addEventListener('keydown', escHandler);
+        }
+
+        /**
+         * AUTOMATIC CATEGORY SUGGESTION ON LOAD
+         */
+        window.onload = function() {
+            console.log('[SEARCH TERMINAL] v2.0 Loaded - Extended Mode');
+
+            // Initialize first card selection hint
+            setTimeout(() => {
+                if (!searchInput.value) {
+                    searchInput.placeholder = '[ TYPE WHAT YOU WANT TO FIND... ]';
+                }
+            }, 500);
+        };
+
+        /**
+         * THEME SWITCHING - Light/Dark/System
+         */
+        function switchTheme(theme) {
+            const body = document.body;
+            const lightBtn = document.getElementById('lightThemeBtn');
+            const darkBtn = document.getElementById('darkThemeBtn');
+            const systemBtn = document.getElementById('systemThemeBtn');
+
+            // Remove all theme classes first
+            body.classList.remove('dark-mode', 'light-mode');
+
+            // Update button states
+            [lightBtn, darkBtn, systemBtn].forEach(btn => btn.classList.remove('active'));
+
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                darkBtn.classList.add('active');
+                localStorage.setItem('searchTheme', 'dark');
+            } else if (theme === 'light') {
+                body.classList.remove('dark-mode');
+                lightBtn.classList.add('active');
+                localStorage.setItem('searchTheme', 'light');
+            } else if (theme === 'system') {
+                // System preference
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    body.classList.add('dark-mode');
+                    darkBtn.classList.add('active');
+                } else {
+                    body.classList.remove('dark-mode');
+                    lightBtn.classList.add('active');
+                }
+                localStorage.setItem('searchTheme', 'system');
+            }
+
+            console.log(`[THEME SWITCHED] ${theme}`);
+        }
+
+        /**
+         * KEYBOARD SHORTCUTS MODAL
+         */
+        function showKeyboardShortcutsModal() {
+            const modal = document.createElement('div');
+            modal.id = 'keyboardShortcutsModal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.7);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 4000;
+            `;
+
+            const shortcutsHtml = KEYBOARD_SHORTCUTS.map(s => `
+                <div style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 12px;
+                    background: var(--color-canvas);
+                    border: 1.5px solid var(--color-ink);
+                    border-radius: 12px;
+                ">
+                    <span style="font-weight: 600; color: var(--color-ink);">${s.key}</span>
+                    <span style="color: var(--color-slate); font-size: 0.9rem;">${s.action}</span>
+                </div>
+            `).join('');
+
+            modal.innerHTML = `
+                <div style="
+                    background: var(--color-surface);
+                    border: 1.5px solid var(--color-ink);
+                    border-radius: 16px;
+                    box-shadow: 8px 8px 0px var(--color-ink), 0 20px 60px rgba(0,0,0,0.4);
+                    padding: 32px;
+                    max-width: 500px;
+                    width: 90%;
+                ">
+                    <h3 style="
+                        font-family: 'Fraunces', serif;
+                        font-weight: 800;
+                        color: var(--color-ink);
+                        text-align: center;
+                        margin-bottom: 20px;
+                        font-size: 1.2rem;
+                    ">⌨️ KEYBOARD SHORTCUTS</h3>
+
+                    <div style="display: grid; gap: 10px;">
+                        ${shortcutsHtml}
+                    </div>
+
+                    <button onclick="closeKeyboardShortcutsModal()" style="
+                        width: 100%;
+                        padding: 12px 24px;
+                        margin-top: 20px;
+                        font-size: 0.9rem;
+                        font-weight: 600;
+                        font-family: 'Plus Jakarta Sans', sans-serif;
+                        color: var(--color-ink);
+                        background: var(--color-canvas);
+                        border: 1.5px solid var(--color-ink);
+                        border-radius: 9999px;
+                        cursor: pointer;
+                    ">Close (ESC)</button>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+        }
+
+        function closeKeyboardShortcutsModal() {
+            const modal = document.getElementById('keyboardShortcutsModal');
+            if (modal) modal.remove();
+        }
+
+        /**
+         * SEARCH HISTORY PANEL
+         */
+        let searchHistory = [];
+
+        function addToSearchHistory(query, category) {
+            const entry = { query, category, timestamp: Date.now() };
+            searchHistory.unshift(entry);
+            if (searchHistory.length > 10) searchHistory.pop(); // Keep last 10
+
+            localStorage.setItem('searchHistory', JSON.stringify(searchHistory));
+            showRecentSearches();
+        }
+
+        function showRecentSearches() {
+            const recentContainer = document.getElementById('recentSearches');
+            if (!recentContainer && searchHistory.length === 0) return;
+
+            const html = `
+                <div style="margin-top: 15px;">
+                    <h4 style="color: var(--color-ink); margin-bottom: 8px; font-size: 0.9rem;">⬡ RECENT SEARCHES</h4>
+                    ${searchHistory.slice(0, 3).map(item => `
+                        <div onclick="quickSearch('${item.query.replace(/'/g, "\\'")}', '${item.category}')" style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 8px 12px;
+                            background: var(--pastel-mint);
+                            border: 1.5px solid var(--color-ink);
+                            border-radius: 9999px;
+                            margin-bottom: 6px;
+                            cursor: pointer;
+                            transition: all 0.2s ease;
+                        " onmouseover="this.style.transform='translate(1px,1px)'; this.style.boxShadow='1px 1px 0px var(--color-ink)'" onmouseout="this.style.transform='none'; this.style.boxShadow='var(--shadow-btn)'">
+                            <span style="font-size: 0.85rem; color: var(--color-ink);">🔍 ${item.query}</span>
+                            <span style="font-size: 0.75rem; background: var(--color-surface); padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--color-ink);">📂 ${item.category}</span>
+                        </div>
+                    `).join('')}
+                    <button onclick="clearSearchHistory()" style="
+                        width: 100%;
+                        padding: 6px 12px;
+                        font-size: 0.75rem;
+                        color: var(--color-ink);
+                        background: var(--pastel-dusty-rose);
+                        border: 1.5px solid var(--color-ink);
+                        border-radius: 9999px;
+                        cursor: pointer;
+                    ">🗑️ Clear History</button>
+                </div>
+            `;
+
+            if (recentContainer) {
+                recentContainer.innerHTML = html;
+            } else {
+                const searchBox = document.querySelector('.search-box');
+                const historyDiv = document.createElement('div');
+                historyDiv.id = 'recentSearches';
+                historyDiv.style.marginTop = '15px';
+
+                // Pre-fill with localStorage history
+                const savedHistory = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+                if (savedHistory.length > 0) {
+                    searchBox.parentNode.insertAdjacentHTML('afterend', html);
+                }
+            }
+        }
+
+        function quickSearch(query, category) {
+            searchInput.value = query;
+            categorySelect.value = category;
+            // Also update custom select
+            setCategory(category);
+            searchForm.submit();
+        }
+
+        function clearSearchHistory() {
+            searchHistory = [];
+            localStorage.removeItem('searchHistory');
+            const container = document.getElementById('recentSearches');
+            if (container) container.remove();
+        }
+
+        /**
+         * LOAD SAVED PREFERENCES ON INIT
+         */
+        const savedTheme = localStorage.getItem('searchTheme') || 'light';
+        if (savedTheme === 'system') {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            switchTheme(prefersDark ? 'dark' : 'light');
+        } else {
+            switchTheme(savedTheme);
+        }
+
+        // Load search history on load
+        const savedHistory = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+        if (savedHistory.length > 0) {
+            searchHistory = savedHistory;
+            showRecentSearches();
+        }
+    </script>
+</body>
+</html>
