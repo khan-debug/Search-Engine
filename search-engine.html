@@ -801,34 +801,7 @@
             }
         });
 
-        /**
-         * SMART PLACEHOLDER SUGGESTIONS - Based on input length
-         */
-        searchInput.addEventListener('input', function() {
-            const value = this.value.toLowerCase().trim();
-
-            // Auto-suggest category based on keywords
-            if (value.length > 3) {
-                let suggestedCategory = 'general';
-
-                if (value.includes('game') || value.includes('steam') || value.includes('play')) {
-                    suggestedCategory = 'games';
-                } else if (value.includes('windows') || value.includes('linux') || value.includes('mac')) {
-                    suggestedCategory = 'os';
-                } else if (value.includes('adobe') || value.includes('microsoft') || value.includes('software')) {
-                    suggestedCategory = 'software';
-                } else if (value.includes('algorithm') || value.includes('data structure')) {
-                    suggestedCategory = 'documentation';
-                } else if (value.includes('movie') || value.includes('film')) {
-                    suggestedCategory = 'movies';
-                } else if (value.includes('python') || value.includes('java') || value.includes('code')) {
-                    suggestedCategory = 'programming-languages';
-                }
-
-                categorySelect.value = suggestedCategory;
-            }
-        });
-
+        
         /**
          * KEYBOARD NAVIGATION - Hotkey support
          */
