@@ -97,7 +97,9 @@ export const CATEGORY_QUERIES = {
     'github-all': 'site:github.com',
     // GitLab - projects, issues, CI/CD
     'gitlab-all': 'site:gitlab.com',
-    // Combined code hosts
+    // GitHub AND GitLab only - the two major git hosts
+    'github-gitlab': 'site:github.com OR site:gitlab.com',
+    // Combined code hosts (all major platforms)
     'code-hosts': 'site:github.com OR site:gitlab.com OR site:bitbucket.org OR site:sourceforge.net',
     // Bitbucket
     'bitbucket': 'site:bitbucket.org',
@@ -424,6 +426,7 @@ export const CATEGORY_PLACEHOLDERS = {
     // Development Hosts
     'github-all': 'Search GITHUB (code, repos, issues, users)...',
     'gitlab-all': 'Search GITLAB (projects, issues, CI/CD)...',
+    'github-gitlab': 'Search GITHUB & GITLAB (code, repos, issues)...',
     'code-hosts': 'Search ALL CODE HOSTS (GitHub, GitLab, Bitbucket, SourceForge)...',
     'bitbucket': 'Search BITBUCKET...',
     'sourceforge': 'Search SOURCEFORGE...',
@@ -771,6 +774,7 @@ export const CATEGORY_OPTIONS = [
         options: [
             { value: 'github-all', label: '🐙 GITHUB (ALL)' },
             { value: 'gitlab-all', label: '🦊 GITLAB (ALL)' },
+            { value: 'github-gitlab', label: '🐙🦊 GITHUB + GITLAB' },
             { value: 'code-hosts', label: '💻 ALL CODE HOSTS' },
             { value: 'bitbucket', label: '📦 BITBUCKET' },
             { value: 'sourceforge', label: '🔧 SOURCEFORGE' },
@@ -1125,6 +1129,7 @@ export const QUICK_ACCESS_CARDS = [
     // Development Hosts - Periwinkle accent
     { category: 'github-all', icon: '🐙', title: 'GITHUB', accent: 'periwinkle' },
     { category: 'gitlab-all', icon: '🦊', title: 'GITLAB', accent: 'periwinkle' },
+    { category: 'github-gitlab', icon: '🐙🦊', title: 'GITHUB + GITLAB', accent: 'periwinkle' },
     { category: 'code-hosts', icon: '💻', title: 'ALL CODE HOSTS', accent: 'periwinkle' },
     { category: 'bitbucket', icon: '📦', title: 'BITBUCKET', accent: 'periwinkle' },
     { category: 'sourceforge', icon: '🔧', title: 'SOURCEFORGE', accent: 'periwinkle' },
